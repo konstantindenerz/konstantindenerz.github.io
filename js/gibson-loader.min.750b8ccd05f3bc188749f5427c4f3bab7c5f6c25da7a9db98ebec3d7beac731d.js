@@ -1,0 +1,1 @@
+document.documentElement.classList.add("gibson-js");var near=new IntersectionObserver(e=>{for(const{target:t,isIntersecting:n}of e){if(!n)continue;near.unobserve(t),import(t.dataset.module).then(e=>e.default(t)).catch(()=>t.classList.add("gibson-failed"))}},{rootMargin:"100% 0px"});document.querySelectorAll("[data-module]").forEach(e=>near.observe(e))

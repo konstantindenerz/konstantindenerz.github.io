@@ -4,7 +4,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta
     name="viewport"
-    content="width=device-width, initial-scale=1.0, user-scalable=no"
+    content="width=device-width, initial-scale=1.0"
   />
   <meta
     name="description"
@@ -63,9 +63,33 @@
   />
 
    
-  <script type="text/javascript" src="/main.min.0c05fe962059caeda20a9595bd3407319044f46dbae308b3256fb98946f848ba.js" defer></script>
+  <script type="text/javascript" src="/main.min.880ee2e0163cb4f17461519b6c77c8226959f4bb8eb20c5739018df5d6ecc880.js" defer></script>
   
-  <link rel="stylesheet" href="https://konstantin-denerz.com/sass/main.min.7b3fd40b0e2600cb69436da0f7804895f25f2245d71439ab9fece9b690687dda.css" />
+  <script type="text/javascript" src="/pager.min.b71fe5f7b71d3899a9202c239f5fb4f05087e4b4e739cde38b78a8200fbff86c.js" defer></script>
+  <script>
+    
+    try {
+      const theme = localStorage.getItem("labs-theme");
+      const color = { "labs-dark-theme": "rgb(42,42,42)", "labs-light-theme": "rgb(213,213,213)", "labs-gibson-theme": "#0f1320" }[theme];
+      if (color) {
+        document.documentElement.classList.add(theme);
+        document.querySelectorAll('meta[name="theme-color"]').forEach((m) => (m.content = color));
+      }
+    } catch {}
+  </script>
+  <script>
+    
+    try {
+      if (sessionStorage.getItem("labs-intro-seen")) document.documentElement.classList.add("labs-no-intro");
+      else sessionStorage.setItem("labs-intro-seen", "1");
+    } catch {}
+  </script>
+  
+  
+  <script src="/vt.min.0a9a9a8cb3285325c8449fc8419d91ba73830fb3e9f86b76a70bea337d392978.js"></script>
+  
+  
+  <link rel="stylesheet" href="https://konstantin-denerz.com/sass/main.min.c2d4485eafbc11df033f2bf44b4a48bc21036b82fb1bfc9e3bf60bd6603b4201.css" />
    
 
   
@@ -133,12 +157,41 @@
         </a>
         <div class="theme-menu">
             <div class="labs-ripple labs-ripple-center">
-                <button id="theme-toggle" aria-label="Switch between Light and Dark Theme">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="19.375" height="19.375" viewBox="0 0 19.375 19.375">
+                <button id="theme-toggle" type="button" popovertarget="theme-picker" aria-label="Choose theme">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="19.375" height="19.375" viewBox="0 0 19.375 19.375" aria-hidden="true">
                         <path data-name="Path 13"
                               d="M.312-7.5A9.687,9.687,0,0,0,10,2.187,9.687,9.687,0,0,0,19.687-7.5,9.688,9.688,0,0,0,10-17.187,9.687,9.687,0,0,0,.312-7.5ZM10-.312V-14.687A7.184,7.184,0,0,1,17.187-7.5,7.184,7.184,0,0,1,10-.312Z"
                               transform="translate(-0.313 17.187)"/>
                     </svg>
+                </button>
+            </div>
+            <div id="theme-picker" class="theme-picker" popover role="dialog" aria-label="Theme">
+                <button class="theme-option" type="button" data-theme="dark" aria-pressed="false">
+                    <span class="theme-preview" aria-hidden="true">
+                        <span class="theme-preview-head"><i></i><i></i></span>
+                        <span class="theme-preview-text"></span>
+                        <span class="theme-preview-text"></span>
+                        <span class="theme-preview-code"><i></i><i></i><i></i></span>
+                    </span>
+                    <span class="theme-name">Dark</span>
+                </button>
+                <button class="theme-option" type="button" data-theme="light" aria-pressed="false">
+                    <span class="theme-preview" aria-hidden="true">
+                        <span class="theme-preview-head"><i></i><i></i></span>
+                        <span class="theme-preview-text"></span>
+                        <span class="theme-preview-text"></span>
+                        <span class="theme-preview-code"><i></i><i></i><i></i></span>
+                    </span>
+                    <span class="theme-name">Light</span>
+                </button>
+                <button class="theme-option" type="button" data-theme="gibson" aria-pressed="false">
+                    <span class="theme-preview" aria-hidden="true">
+                        <span class="theme-preview-head"><i></i><i></i></span>
+                        <span class="theme-preview-text"></span>
+                        <span class="theme-preview-text"></span>
+                        <span class="theme-preview-code"><i></i><i></i><i></i></span>
+                    </span>
+                    <span class="theme-name">Synthwave</span>
                 </button>
             </div>
         </div>
@@ -186,7 +239,7 @@
 
 
 
-<canvas id="particle-canvas" aria-hidden="true"></canvas><div id="content">
+<canvas id="particle-canvas" aria-hidden="true"></canvas><main id="content">
 <h1>Posts</h1>
 
 <p>
@@ -207,8 +260,8 @@
         <p><p>Looking to simplify testing in your <a href="https://angular.io">Angular</a> 19 monorepo and integrate it with <a href="https://neovim.io">Neovim</a>? This guide will show you how to set up <a href="https://jestjs.io">Jest</a>, configure Angular for Jest, and use <a href="https://github.com/nvim-neotest/neotest">Neotest</a> with the <a href="https://github.com/haydenmeade/neotest-jest">neotest-jest adapter</a> to run tests directly in your editor.</p>
 <h2 id="demo--source-code">Demo &amp; Source Code</h2>
 <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
-      <iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/bgFl-oWfmYo?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
-    </div>
+			<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/bgFl-oWfmYo?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
+		</div>
 
 <p>Here is the source code for the sample app used in this guide: <a href="https://github.com/konstantindenerz/article-angular-jest-neovim-setup">GitHub Repo</a>.</p></p>
     </a>
@@ -239,7 +292,7 @@ elevating the overall user experience and enhancing usability, resulting in posi
 <figure class="highlight">
   <figcaption>
     <span class="icon">
-      <i class="devicon-powershell-plain" title="sh"></i>
+      <i class="devicon-bash-plain" title="sh"></i>
     </span>
   </figcaption>
   <pre
@@ -264,7 +317,7 @@ My current focus is on Angular and UX/UI design, and I&rsquo;m passionate about 
 </p>
 
 
-        </div><div class="social">
+        </main><div class="social">
   <div class="labs-ripple labs-ripple-center">
     <a
       href="https://x.com/kdenerz"
@@ -286,35 +339,15 @@ My current focus is on Angular and UX/UI design, and I&rsquo;m passionate about 
   </div>
   <div class="labs-ripple labs-ripple-center">
     <a
-      href="https://bsky.app/profile/konstantindenerz.bsky.social"
-      target="_blank"
-      rel="noopener"
-      aria-label="Visit my Bluesky profile"
-    >
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-        
-        <path
-          d="M111.8 62.2C170.2 105.9 233 194.7 256 242.4c23-47.6 85.8-136.4 144.2-180.2c42.1-31.6 110.3-56 110.3 21.8c0 15.5-8.9 130.5-14.1 149.2C478.2 298 412 314.6 353.1 304.5c102.9 17.5 129.1 75.5 72.5 133.5c-107.4 110.2-154.3-27.6-166.3-62.9l0 0c-1.7-4.9-2.6-7.8-3.3-7.8s-1.6 3-3.3 7.8l0 0c-12 35.3-59 173.1-166.3 62.9c-56.5-58-30.4-116 72.5-133.5C100 314.6 33.8 298 15.7 233.1C10.4 214.4 1.5 99.4 1.5 83.9c0-77.8 68.2-53.4 110.3-21.8z"
-        />
-      </svg>
-    </a>
-  </div>
-  <div class="labs-ripple labs-ripple-center">
-    <a
       href="https://github.com/konstantindenerz"
       target="_blank"
       rel="noopener"
       aria-label="Visit my GitHub profile"
     >
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        width="17.5"
-        height="17.5"
-        viewBox="0 0 17.5 17.5"
-      >
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+        
         <path
-          d="M15.625-16.25H1.875A1.875,1.875,0,0,0,0-14.375V-.625A1.875,1.875,0,0,0,1.875,1.25h13.75A1.875,1.875,0,0,0,17.5-.625v-13.75A1.875,1.875,0,0,0,15.625-16.25ZM10.832-1.262c-.328.059-.449-.145-.449-.312,0-.211.008-1.289.008-2.16a1.522,1.522,0,0,0-.441-1.2c1.445-.16,2.969-.359,2.969-2.855a2.006,2.006,0,0,0-.668-1.523,2.443,2.443,0,0,0-.066-1.758c-.543-.168-1.785.7-1.785.7a6.085,6.085,0,0,0-1.625-.219,6.085,6.085,0,0,0-1.625.219s-1.242-.867-1.785-.7A2.424,2.424,0,0,0,5.3-9.312a1.962,1.962,0,0,0-.609,1.523c0,2.484,1.457,2.7,2.9,2.855a1.416,1.416,0,0,0-.414.871,1.371,1.371,0,0,1-1.887-.543,1.361,1.361,0,0,0-1-.668c-.633-.008-.043.4-.043.4.422.2.719.945.719.945.379,1.16,2.191.77,2.191.77,0,.543.008,1.426.008,1.586s-.117.371-.449.313A6.481,6.481,0,0,1,2.336-7.445a6.2,6.2,0,0,1,6.328-6.309,6.338,6.338,0,0,1,6.492,6.309A6.421,6.421,0,0,1,10.832-1.262ZM7-3.648c-.074.016-.145-.016-.152-.066s.043-.109.117-.125.145.023.152.074-.039.1-.117.117Zm-.371-.035c0,.051-.059.094-.137.094s-.145-.035-.145-.094.059-.094.137-.094S6.629-3.742,6.629-3.684Zm-.535-.043c-.016.051-.094.074-.16.051S5.809-3.75,5.824-3.8s.094-.074.16-.059.129.082.109.133Zm-.48-.211c-.035.043-.109.035-.168-.023s-.074-.125-.035-.16.109-.035.168.023S5.648-3.969,5.613-3.937Zm-.355-.355c-.035.023-.1,0-.145-.059s-.043-.125,0-.152.109-.008.145.051A.114.114,0,0,1,5.258-4.293ZM5-4.672c-.035.035-.094.016-.137-.023s-.051-.109-.016-.137.094-.016.137.023S5.039-4.7,5-4.672Zm-.262-.289a.074.074,0,0,1-.109.016c-.051-.023-.074-.066-.059-.1a.092.092,0,0,1,.109-.016C4.734-5.035,4.758-4.992,4.742-4.961Z"
-          transform="translate(0 16.25)"
+          d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5l0 52C323 491.5 335.5 500 350.5 494 441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5l0-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21z"
         />
       </svg>
     </a>
@@ -341,26 +374,6 @@ My current focus is on Angular and UX/UI design, and I&rsquo;m passionate about 
   </div>
   <div class="labs-ripple labs-ripple-center">
     <a
-      href="https://www.youtube.com/@konstantindenerz"
-      target="_blank"
-      rel="noopener"
-      aria-label="Visit my YouTube profile"
-    >
-      <svg
-        width="86"
-        height="60"
-        viewBox="0 0 86 60"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          d="M83.7812 9.53125C85.6562 16.0938 85.6562 30.1562 85.6562 30.1562C85.6562 30.1562 85.6562 44.0625 83.7812 50.7812C82.8438 54.5312 79.875 57.3438 76.2812 58.2812C69.5625 60 43 60 43 60C43 60 16.2812 60 9.5625 58.2812C5.96875 57.3438 3 54.5312 2.0625 50.7812C0.1875 44.0625 0.1875 30.1562 0.1875 30.1562C0.1875 30.1562 0.1875 16.0938 2.0625 9.53125C3 5.78125 5.96875 2.8125 9.5625 1.875C16.2812 0 43 0 43 0C43 0 69.5625 0 76.2812 1.875C79.875 2.8125 82.8438 5.78125 83.7812 9.53125ZM34.25 42.8125L56.4375 30.1562L34.25 17.5V42.8125Z"
-        />
-      </svg>
-    </a>
-  </div>
-  <div class="labs-ripple labs-ripple-center">
-    <a
       href="https://www.linkedin.com/in/konstantindenerz"
       target="_blank"
       rel="noopener"
@@ -375,6 +388,26 @@ My current focus is on Angular and UX/UI design, and I&rsquo;m passionate about 
       >
         <path
           d="M9.75 0.25C10.1484 0.25 10.5 0.601562 10.5 1.02344V10C10.5 10.4219 10.1484 10.75 9.75 10.75H0.726562C0.328125 10.75 0 10.4219 0 10V1.02344C0 0.601562 0.328125 0.25 0.726562 0.25H9.75ZM3.16406 9.25V4.25781H1.61719V9.25H3.16406ZM2.39062 3.55469C2.88281 3.55469 3.28125 3.15625 3.28125 2.66406C3.28125 2.17188 2.88281 1.75 2.39062 1.75C1.875 1.75 1.47656 2.17188 1.47656 2.66406C1.47656 3.15625 1.875 3.55469 2.39062 3.55469ZM9 9.25V6.50781C9 5.17188 8.69531 4.11719 7.125 4.11719C6.375 4.11719 5.85938 4.53906 5.64844 4.9375H5.625V4.25781H4.14844V9.25H5.69531V6.78906C5.69531 6.13281 5.8125 5.5 6.63281 5.5C7.42969 5.5 7.42969 6.25 7.42969 6.8125V9.25H9Z"
+        />
+      </svg>
+    </a>
+  </div>
+  <div class="labs-ripple labs-ripple-center">
+    <a
+      href="https://www.youtube.com/@konstantindenerz"
+      target="_blank"
+      rel="noopener"
+      aria-label="Visit my YouTube profile"
+    >
+      <svg
+        width="86"
+        height="60"
+        viewBox="0 0 86 60"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M83.7812 9.53125C85.6562 16.0938 85.6562 30.1562 85.6562 30.1562C85.6562 30.1562 85.6562 44.0625 83.7812 50.7812C82.8438 54.5312 79.875 57.3438 76.2812 58.2812C69.5625 60 43 60 43 60C43 60 16.2812 60 9.5625 58.2812C5.96875 57.3438 3 54.5312 2.0625 50.7812C0.1875 44.0625 0.1875 30.1562 0.1875 30.1562C0.1875 30.1562 0.1875 16.0938 2.0625 9.53125C3 5.78125 5.96875 2.8125 9.5625 1.875C16.2812 0 43 0 43 0C43 0 69.5625 0 76.2812 1.875C79.875 2.8125 82.8438 5.78125 83.7812 9.53125ZM34.25 42.8125L56.4375 30.1562L34.25 17.5V42.8125Z"
         />
       </svg>
     </a>
@@ -401,20 +434,30 @@ My current focus is on Angular and UX/UI design, and I&rsquo;m passionate about 
   </div>
   <div class="labs-ripple labs-ripple-center">
     <a
+      href="https://bsky.app/profile/konstantindenerz.bsky.social"
+      target="_blank"
+      rel="noopener"
+      aria-label="Visit my Bluesky profile"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+        
+        <path
+          d="M111.8 62.2C170.2 105.9 233 194.7 256 242.4c23-47.6 85.8-136.4 144.2-180.2c42.1-31.6 110.3-56 110.3 21.8c0 15.5-8.9 130.5-14.1 149.2C478.2 298 412 314.6 353.1 304.5c102.9 17.5 129.1 75.5 72.5 133.5c-107.4 110.2-154.3-27.6-166.3-62.9l0 0c-1.7-4.9-2.6-7.8-3.3-7.8s-1.6 3-3.3 7.8l0 0c-12 35.3-59 173.1-166.3 62.9c-56.5-58-30.4-116 72.5-133.5C100 314.6 33.8 298 15.7 233.1C10.4 214.4 1.5 99.4 1.5 83.9c0-77.8 68.2-53.4 110.3-21.8z"
+        />
+      </svg>
+    </a>
+  </div>
+  <div class="labs-ripple labs-ripple-center">
+    <a
       href="mailto:konstantin.denerz+hello-friend@gmail.com"
       target="_blank"
       rel="noopener"
       aria-label="Send me an email"
     >
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        width="17.5"
-        height="17.5"
-        viewBox="0 0 17.5 17.5"
-      >
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+        
         <path
-          d="M15.625-16.25H1.875A1.875,1.875,0,0,0,0-14.375V-.625A1.875,1.875,0,0,0,1.875,1.25h13.75A1.875,1.875,0,0,0,17.5-.625v-13.75A1.875,1.875,0,0,0,15.625-16.25ZM6.958-7.262C3.415-9.833,3.451-9.839,2.5-10.579v-.983a.937.937,0,0,1,.937-.937H14.062a.937.937,0,0,1,.937.937v.983c-.952.741-.915.747-4.458,3.318-.41.3-1.226,1.02-1.792,1.011C8.183-6.242,7.368-6.962,6.958-7.262ZM15-8.993v5.556a.937.937,0,0,1-.937.937H3.437A.937.937,0,0,1,2.5-3.437V-8.993c.545.422,1.3.986,3.723,2.743A4.625,4.625,0,0,0,8.75-5a4.633,4.633,0,0,0,2.528-1.251C13.7-8.007,14.455-8.572,15-8.993Z"
-          transform="translate(0 16.25)"
+          d="M48 64c-26.5 0-48 21.5-48 48 0 15.1 7.1 29.3 19.2 38.4l208 156c17.1 12.8 40.5 12.8 57.6 0l208-156c12.1-9.1 19.2-23.3 19.2-38.4 0-26.5-21.5-48-48-48L48 64zM0 196L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-188-198.4 148.8c-34.1 25.6-81.1 25.6-115.2 0L0 196z"
         />
       </svg>
     </a>

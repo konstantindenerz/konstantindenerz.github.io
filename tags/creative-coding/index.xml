@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Creative Coding on Konstantin Denerz</title>
+		<link>http://localhost:4200/tags/creative-coding/</link>
+		<description>Recent content in Creative Coding on Konstantin Denerz</description>
+		<generator>Hugo</generator>
+		<language>en-us</language>
+		
+		
+		
+		
+			<lastBuildDate>Tue, 24 Nov 2026 20:00:00 +0100</lastBuildDate>
+		
+			<atom:link href="http://localhost:4200/tags/creative-coding/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Build the Gibson in Your Terminal</title>
+				<link>http://localhost:4200/build-the-gibson-in-your-terminal/</link>
+				<pubDate>Tue, 24 Nov 2026 20:00:00 +0100</pubDate>
+				<guid>http://localhost:4200/build-the-gibson-in-your-terminal/</guid>
+				<description>&lt;p&gt;&lt;a href=&#34;https://en.wikipedia.org/wiki/Hackers_%28film%29&#34;&gt;Hackers&lt;/a&gt; (1995) is one of my favorite films, and its Gibson, the supercomputer that looks like a city of glass towers, still fascinates me. In 2024 I built it as a &lt;a href=&#34;https://codepen.io/konstantindenerz/pen/poYmNxw&#34;&gt;CSS demo&lt;/a&gt;.&lt;/p&gt;&#xA;&lt;p&gt;Recently I started to write visualizers for &lt;a href=&#34;https://github.com/bjarneo/cliamp&#34;&gt;cliamp&lt;/a&gt;, a music player for the terminal in the spirit of Winamp. The first one was &lt;a href=&#34;https://github.com/konstantindenerz/cliamp-plugin-wormhole&#34;&gt;Wormhole&lt;/a&gt;, a wireframe tunnel. I was happy with the result and wanted to build something harder. That&amp;rsquo;s when my CSS demo came to mind, and the Gibson became my second plugin.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

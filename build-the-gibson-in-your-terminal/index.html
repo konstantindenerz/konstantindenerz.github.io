@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html lang="en"><head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=4200&amp;path=livereload" data-no-instant defer></script>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
+  <meta
+    name="description"
+    content="A 3D city of glass towers that moves with the music, drawn in Braille characters. I show you how to build a small version of my cliamp visualizer Hack the Gibson in Lua, in six steps."
+  />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5" />
+  <meta name="msapplication-TileColor" content="#da532c" />
+  <meta name="theme-color" content="rgb(213,213,213)" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="rgb(42,42,42)" media="(prefers-color-scheme: dark)" />
+  <meta
+    http-equiv="Cache-control"
+    content="no-cache, no-store, must-revalidate"
+  />
+  <meta http-equiv="Pragma" content="no-cache" />
+    
+  <meta name="twitter:image" content="http://localhost:4200/images/gibson/cover-gibson-social.733ea22422b6a814e26cfb0d8d8519f173d45bc11bf03c957ac1e4e1d10d07ba.webp" />
+  
+  <meta
+    name="twitter:card"
+    content="summary_large_image"
+  />
+  <meta
+    name="twitter:title"
+    content="Build the Gibson in Your Terminal &middot; Konstantin Denerz"
+  />
+  <meta
+    name="twitter:description"
+    content="A 3D city of glass towers that moves with the music, drawn in Braille characters. I show you how to build a small version of my cliamp visualizer Hack the Gibson in Lua, in six steps."
+  />
+  <meta name="twitter:site" content="@kdenerz" />
+  <meta name="twitter:creator" content="@kdenerz" />
+
+  
+
+  <meta
+    property="og:title"
+    content="Build the Gibson in Your Terminal &middot; Konstantin Denerz"
+  />
+
+  
+  <meta property="og:type" content="article" />
+  
+  <meta property="article:published_time" content="2026-11-24" />
+  
+  <meta property="og:url" content="http://localhost:4200/build-the-gibson-in-your-terminal/" />
+  <meta property="og:site_name" content="Konstantin Denerz" />
+  
+  <meta property="article:tag" content="cliamp" />
+  
+  <meta property="article:tag" content="Lua" />
+  
+  <meta property="article:tag" content="Terminal" />
+  
+  <meta property="article:tag" content="Creative Coding" />
+    
+  <meta property="og:image" content="http://localhost:4200/images/gibson/cover-gibson-social.733ea22422b6a814e26cfb0d8d8519f173d45bc11bf03c957ac1e4e1d10d07ba.webp" />
+  
+
+  <meta
+    property="og:description"
+    content="A 3D city of glass towers that moves with the music, drawn in Braille characters. I show you how to build a small version of my cliamp visualizer Hack the Gibson in Lua, in six steps."
+  />
+
+   
+  <script type="text/javascript" src="/main.min.880ee2e0163cb4f17461519b6c77c8226959f4bb8eb20c5739018df5d6ecc880.js" defer></script>
+  
+  <script type="text/javascript" src="/pager.min.b71fe5f7b71d3899a9202c239f5fb4f05087e4b4e739cde38b78a8200fbff86c.js" defer></script>
+  <script>
+    
+    try {
+      const theme = localStorage.getItem("labs-theme");
+      const color = { "labs-dark-theme": "rgb(42,42,42)", "labs-light-theme": "rgb(213,213,213)", "labs-gibson-theme": "#0f1320" }[theme];
+      if (color) {
+        document.documentElement.classList.add(theme);
+        document.querySelectorAll('meta[name="theme-color"]').forEach((m) => (m.content = color));
+      }
+    } catch {}
+  </script>
+  <script>
+    
+    try {
+      if (sessionStorage.getItem("labs-intro-seen")) document.documentElement.classList.add("labs-no-intro");
+      else sessionStorage.setItem("labs-intro-seen", "1");
+    } catch {}
+  </script>
+  
+  
+  <script src="/vt.min.0a9a9a8cb3285325c8449fc8419d91ba73830fb3e9f86b76a70bea337d392978.js"></script>
+  
+  <link rel="expect" href="#post-hero-title" blocking="render" />
+  
+  
+  <link rel="stylesheet" href="http://localhost:4200/sass/main.min.c2d4485eafbc11df033f2bf44b4a48bc21036b82fb1bfc9e3bf60bd6603b4201.css" />
+   
+
+  
+  
+  
+  
+  
+  
+  <title>Konstantin Denerz | Build the Gibson in Your Terminal</title>
+</head>
+<body>
+
+
+
+
+
+
+
+<div class="app-bar">
+    <div class="top">
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <a href="/" title="Konstantin Denerz" aria-label="Navigate To Home">
+            <div class="logo  labs-ripple"
+                 style="--logoText: 'KONSTΔNTIN DENERZ'">
+                <svg xmlns="http://www.w3.org/2000/svg" width="6.729" height="11.088" viewBox="0 0 6.729 11.088">
+                    <path
+                            d="M7.248-4.444a.609.609,0,0,0,0-.862L2.314-10.24a.609.609,0,0,0-.862,0l-.576.576a.609.609,0,0,0,0,.861L4.786-4.875.876-.946a.609.609,0,0,0,0,.861L1.452.49a.609.609,0,0,0,.862,0Z"
+                            transform="translate(-0.698 10.419)"/>
+                </svg>
+                <span>
+                KONSTΔNTIN DENERZ
+            </span>
+            </div>
+        </a>
+        <div class="theme-menu">
+            <div class="labs-ripple labs-ripple-center">
+                <button id="theme-toggle" type="button" popovertarget="theme-picker" aria-label="Choose theme">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="19.375" height="19.375" viewBox="0 0 19.375 19.375" aria-hidden="true">
+                        <path data-name="Path 13"
+                              d="M.312-7.5A9.687,9.687,0,0,0,10,2.187,9.687,9.687,0,0,0,19.687-7.5,9.688,9.688,0,0,0,10-17.187,9.687,9.687,0,0,0,.312-7.5ZM10-.312V-14.687A7.184,7.184,0,0,1,17.187-7.5,7.184,7.184,0,0,1,10-.312Z"
+                              transform="translate(-0.313 17.187)"/>
+                    </svg>
+                </button>
+            </div>
+            <div id="theme-picker" class="theme-picker" popover role="dialog" aria-label="Theme">
+                <button class="theme-option" type="button" data-theme="dark" aria-pressed="false">
+                    <span class="theme-preview" aria-hidden="true">
+                        <span class="theme-preview-head"><i></i><i></i></span>
+                        <span class="theme-preview-text"></span>
+                        <span class="theme-preview-text"></span>
+                        <span class="theme-preview-code"><i></i><i></i><i></i></span>
+                    </span>
+                    <span class="theme-name">Dark</span>
+                </button>
+                <button class="theme-option" type="button" data-theme="light" aria-pressed="false">
+                    <span class="theme-preview" aria-hidden="true">
+                        <span class="theme-preview-head"><i></i><i></i></span>
+                        <span class="theme-preview-text"></span>
+                        <span class="theme-preview-text"></span>
+                        <span class="theme-preview-code"><i></i><i></i><i></i></span>
+                    </span>
+                    <span class="theme-name">Light</span>
+                </button>
+                <button class="theme-option" type="button" data-theme="gibson" aria-pressed="false">
+                    <span class="theme-preview" aria-hidden="true">
+                        <span class="theme-preview-head"><i></i><i></i></span>
+                        <span class="theme-preview-text"></span>
+                        <span class="theme-preview-text"></span>
+                        <span class="theme-preview-code"><i></i><i></i><i></i></span>
+                    </span>
+                    <span class="theme-name">Synthwave</span>
+                </button>
+            </div>
+            <button id="theme-hint" class="theme-hint" type="button" hidden aria-label="Switch to the Synthwave theme">
+                <span class="theme-hint-text" aria-hidden="true">psst… try Synthwave</span>
+                <svg class="theme-hint-arrow side" viewBox="0 0 40 24" aria-hidden="true">
+                    <path pathLength="1" d="M3 15c7 5 17 6 27-3"/>
+                    <path pathLength="1" d="M24.2 13.5L30 12l-2 5.6"/>
+                </svg>
+                <svg class="theme-hint-arrow down" viewBox="0 0 40 64" aria-hidden="true">
+                    <path pathLength="1" d="M3 4c14 0 26 14 30 54"/>
+                    <path pathLength="1" d="M28.8 53.2L33 58l3.6-5.2"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+    <div class="bottom">
+        <div class="inline-menu">
+            <div class="nav-border container">
+                <nav id="nav" class="nav justify-content-center">
+                    
+                    
+                    
+                    
+                    <a class="nav-link labs-ripple   "
+                       href="/">
+                        
+                        Home
+                    </a>
+                    
+                    
+                    
+                    
+                    <a class="nav-link labs-ripple   "
+                       href="/about">
+                        
+                        About
+                    </a>
+                    
+                    
+                    
+                    
+                    <a class="nav-link labs-ripple   "
+                       href="/projects">
+                        
+                        Projects
+                    </a>
+                    
+                </nav>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+<main id="content">
+
+
+
+
+<figure class="post-cover fullwidth dark">
+    
+    
+    
+    <picture class="labs-variant-default">
+        <source srcset="/images/gibson/cover-gibson_hu_a354f33d98f6fec5.594d6f06e756886fb513fcaf9cc2739bec6c567e081cd6d382fb29a9d5ea3dd1687b44058d538252eb2c21428c637db27d7f57bcfcce9a6c9c635da99b160936.webp 640w, /images/gibson/cover-gibson_hu_7de4dcf74d8b2048.3a9c13fdf27f9f376d5fc5d873756b7963f390c3dfad41dec32bc0690f27fda27f57cf8ba0ab5b707c136f2e6dfb64633d2f5c999032ef1d59a71cafdaecb2f6.webp 960w, /images/gibson/cover-gibson_hu_2fb2c218b9bf7154.e33a570bc380ef981e78bfe59a1874e9ff522dab3f1a04e46c7d15ba1f432427856ca9f3cc4ab034c21335f364f88c5c6e7c5984d59674251284d990d7d3e544.webp 1280w, /images/gibson/cover-gibson_hu_ea5436fc39ecaa3e.c608bc4c2c9e4eacd323e3345f8b153ee67ceb5bda5edecfe1a7e06ba6a3455ca19ab2864090388ae3b1e0407a965d84de0d24ed904ae626e3c227d20b428e3f.webp 1920w, /images/gibson/cover-gibson.df014ac3c7e839dd64141e474a24b3e687461ab6fb0b99d010a05e6aacf5c2b23489d85201309b944e9cb4a7808e20ca9e4e0642e3cfc7027e9eaee7f1ceb85e.webp 2500w" sizes="100vw" type="image/webp">
+        <source srcset="/images/gibson/cover-gibson_hu_cda99eb706c75f5f.bcbdbf643fe0450cda1546125668476ddd8fedf29bd6785052d9eb531b254d20e5405209ec9cd9dd259c32b23eb226be3319095ffaa33016e94d948f7ba5cd90.jpg 640w, /images/gibson/cover-gibson_hu_d86bfb49e905e219.bbde41fcccdb726d590cfd702a0a423e828ff6259c5176eeeae27326ecb7b1075c87323db16b8f45e63016df9043ef9a486f92169b4422399596e1e4a0ba3f1e.jpg 960w, /images/gibson/cover-gibson_hu_e0ad81d3f1d47b91.57a8d60c9846fcc3ceaac12545ae6cc8628da6e6667228337156baf76e51c440d616fcfa6af3088e3b82e78878176be7445577bebdb488988fa8e0a295d8b2a9.jpg 1280w, /images/gibson/cover-gibson_hu_15438e3b9940a4ee.ad28f2bfa601a0939c3c5c86773bfb640aa137267b2f8f93287296057b911adf620aba943c2573d9df5b7c8c1d067fb1eb201f65f0a81cd9d760d08a9267c5a8.jpg 1920w, /images/gibson/cover-gibson.6fb5ed3474908ea7cd5614251d6f5b315d4078b2b2224863f2be86af272734bfb38a50a948f022ad302a45fd1d60c210dd74adb0739046271372741cdbadca11.jpg 2500w" sizes="100vw" type="image/jpeg">
+        <img src="/images/gibson/cover-gibson_hu_e0ad81d3f1d47b91.57a8d60c9846fcc3ceaac12545ae6cc8628da6e6667228337156baf76e51c440d616fcfa6af3088e3b82e78878176be7445577bebdb488988fa8e0a295d8b2a9.jpg" alt="Build the Gibson in Your Terminal" loading="lazy" fetchpriority="high">
+    </picture>
+    
+    
+    
+    <picture class="labs-variant-synthwave">
+        <source srcset="/images/gibson/cover-gibson-synthwave_hu_e634da462768d704.cc1d34f98a88513d863196e90b5c247bb58a22c40dbeb57bfd5f26204c141b53a1e89b1cd718e6fc53f38aa2b0f68012af60bbc1035800a610b3fc4467811c0f.webp 640w, /images/gibson/cover-gibson-synthwave_hu_4672783bf541c11e.b39c5b62a1f696c273c3582812f0df54be0f507b112cd69c6d6508dcb1cf87ff7575b17b10e68c956cef4c59cd63a4f98b6f5d9085c554587e0568fa95449b2b.webp 960w, /images/gibson/cover-gibson-synthwave_hu_c9e81ad3cb16bee8.3057352a3f69379f90227bd5227a5f216d97006a8ed3510b5326072ab80f815cfe0489efe277e5f272c4811ff20648d2243c33da5b1a82c207d9af940f75cb6d.webp 1280w, /images/gibson/cover-gibson-synthwave_hu_b2561c4ea3ea1810.b8327b6fc1a5447cc54bf46eed1ad5e89e139f4fc3cf81dce72a88b058e29cb09e355b5fee5fa690884a7fe3d0345bfd7893dd22ceeda8866025b70db47d06d3.webp 1920w, /images/gibson/cover-gibson-synthwave.0f658d4d7bc916521d35846b16501cb912f27834ae3f070276d3df223ed0d585c42864d31681c6dd3843fe94e5da1cd7046e7567aa07b05787dcf32d0d4519e5.webp 2500w" sizes="100vw" type="image/webp">
+        <source srcset="/images/gibson/cover-gibson-synthwave_hu_d04b38a0b6f632a1.68563068ef6f547d903a4d50d9555580e8ceebe169d6fc25b1121e42e299f783bf692a7e92a915bc75f9e2869038001c35910f42670db8f41ca4028f7d2fd185.jpg 640w, /images/gibson/cover-gibson-synthwave_hu_252ce4c140e995a5.6524ab63027ae55dada443bdda9464764e3e2860c97792f1e86db7cb53eac7554be71e174accf4a26e47c00699396b18a3dcdc87cb61c4fa4612e5c0a50caab2.jpg 960w, /images/gibson/cover-gibson-synthwave_hu_b549135bad4d57a.fac3b625256dda5af1b1024ca381c92e706c1dd7ca520ec61bc2b02ba67465742bc7093bc96c42d99d1b9ba9fd18155ae8a4a19a0b42701fa150d0c8069e0316.jpg 1280w, /images/gibson/cover-gibson-synthwave_hu_3254cb830aa04368.879506a426939b8e94853d8158e1cc42bb63c125686db90d2a3f34b19b6abf61267fdcdf3c07ab9992e21e5c3680f64fc7ba24d2bab683323ec577de129e6c2f.jpg 1920w, /images/gibson/cover-gibson-synthwave.38756075ebf192269e70f8e8f5dec8e6a74341cec76607814878369c595d58e0e76613493f906d2f9676fbaf27416a462165e8b2f35df58196ededf80b3edb8d.jpg 2500w" sizes="100vw" type="image/jpeg">
+        <img src="/images/gibson/cover-gibson-synthwave_hu_b549135bad4d57a.fac3b625256dda5af1b1024ca381c92e706c1dd7ca520ec61bc2b02ba67465742bc7093bc96c42d99d1b9ba9fd18155ae8a4a19a0b42701fa150d0c8069e0316.jpg" alt="Build the Gibson in Your Terminal" loading="lazy" fetchpriority="high">
+    </picture>
+    
+    
+    <h1 id="post-hero-title"><span class="labs-title-text">Build the Gibson in Your Terminal</span></h1>
+    
+    
+</figure>
+
+
+
+<p><a href="https://en.wikipedia.org/wiki/Hackers_%28film%29">Hackers</a> (1995) is one of my favorite films, and its Gibson, the supercomputer that looks like a city of glass towers, still fascinates me. In 2024 I built it as a <a href="https://codepen.io/konstantindenerz/pen/poYmNxw">CSS demo</a>.</p>
+<p>Recently I started to write visualizers for <a href="https://github.com/bjarneo/cliamp">cliamp</a>, a music player for the terminal in the spirit of Winamp. The first one was <a href="https://github.com/konstantindenerz/cliamp-plugin-wormhole">Wormhole</a>, a wireframe tunnel. I was happy with the result and wanted to build something harder. That&rsquo;s when my CSS demo came to mind, and the Gibson became my second plugin.</p>
+<p>I posted a <a href="https://x.com/kdenerz/status/2125313651515240765">clip of it</a> on X, and it got much more attention than I expected. That&rsquo;s why I wrote this article. I show you how to build a small version of the plugin in six steps. It uses the same techniques and most of the same values. The result is a single Lua file with fewer than 300 lines, and you can run it after each step.</p>
+<p>I only show the interesting parts of the code. The line numbers are those of the complete files, and the title of each snippet links to its place in the repo. Every step also runs on this page, without sound, if you press Live above its picture.</p>
+<h2 id="demo--source-code">Demo &amp; Source Code</h2>
+<div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
+			<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/u6adxQSArLo?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
+		</div>
+
+<ul>
+<li><a href="https://github.com/konstantindenerz/cliamp-plugin-hack-the-gibson">Hack the Gibson</a>, the plugin from the video</li>
+<li><a href="https://github.com/konstantindenerz/article-cliamp-visualizer">article-cliamp-visualizer</a>, the code of this article</li>
+</ul>
+<p>If you just want to try it out (you need cliamp for it, see step 1):</p>
+  
+<figure class="highlight">
+  <figcaption>
+    <span class="icon">
+      <i class="devicon-bash-plain" title="sh"></i>
+    </span>
+  </figcaption>
+  <pre
+    tabindex="0"
+    class="chroma"
+  ><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">cliamp plugins install konstantindenerz/cliamp-plugin-hack-the-gibson</span></span></code></pre>
+</figure>
+<h2 id="from-perspex-to-css-to-braille">From Perspex to CSS to Braille</h2>
+<p>The city in the film was built for real. Director Iain Softley <a href="https://collider.com/hackers-director-interview-iain-softley-25th-anniversary/">told Collider</a> that the towers were made of Perspex (acrylic glass), filmed with <a href="https://en.wikipedia.org/wiki/Motion_control_photography">motion control</a> and lit from underneath. In <a href="https://nerdist.com/article/hackers-director-iain-softley-interview/">another interview</a> he says they shot it &ldquo;almost like animation&rdquo; and changed the text on the cels.</p>
+<p>In my CSS demo each tower consists of six HTML elements, one for each face:</p>
+
+
+
+
+
+
+
+
+<script
+        data-slug-hash="poYmNxw"
+data-preview="true"
+data-user="konstantindenerz"
+data-height="500"
+data-default-tab="css, result"
+data-theme-id="8862"
+class='codepen'
+async
+src="https://codepen.io/assets/embed/ei.js"
+></script>
+
+<p>I position the faces with <code>translateZ</code> and <code>rotateY</code>, set a <code>perspective</code>, and the browser takes care of the projection and the transparency. In a terminal I don&rsquo;t get any of this. There is only a grid of cells, and each cell has a character, a foreground color and a background color. So I had to write the perspective myself and find a replacement for the glass.</p>
+<h2 id="step-1-ten-numbers-per-frame">Step 1: Ten Numbers per Frame</h2>
+<p>To follow along you need cliamp and a terminal with 24-bit color. Ghostty draws the Braille characters itself. If your terminal doesn&rsquo;t, your font has to contain them. I use macOS, so for other platforms please take a look at the <a href="https://github.com/bjarneo/cliamp#install">README of cliamp</a>.</p>
+  
+<figure class="highlight">
+  <figcaption>
+    <span class="icon">
+      <i class="devicon-bash-plain" title="sh"></i>
+    </span>
+  </figcaption>
+  <pre
+    tabindex="0"
+    class="chroma"
+  ><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">brew install bjarneo/cliamp/cliamp
+</span></span><span class="line"><span class="cl">git clone https://github.com/konstantindenerz/article-cliamp-visualizer
+</span></span><span class="line"><span class="cl"><span class="nb">cd</span> article-cliamp-visualizer</span></span></code></pre>
+</figure>
+<p>Steps 1 to 5 run on v2.4.1, the current release. The kicks in step 6 need a newer build:</p>
+
+<details class="fold">
+	<summary>Build cliamp from main</summary>
+	<p>Up to v2.4.1 the flashes in step 6 don&rsquo;t match the kicks. The end of that step says why. The fix is merged, but there is no release with it yet. Until then you can build cliamp yourself, next to the repo of this article:</p>
+  
+<figure class="highlight">
+  <figcaption>
+    <span class="icon">
+      <i class="devicon-bash-plain" title="sh"></i>
+    </span>
+  </figcaption>
+  <pre
+    tabindex="0"
+    class="chroma"
+  ><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">brew install go flac libvorbis libogg mpg123 pkg-config
+</span></span><span class="line"><span class="cl">git clone https://github.com/bjarneo/cliamp ../cliamp
+</span></span><span class="line"><span class="cl">make -C ../cliamp</span></span></code></pre>
+</figure>
+<p>The binary <code>../cliamp/cliamp</code> reads the same plugins folder as the installed one. Start it instead of <code>cliamp</code> when you get to step 6.</p>
+</details>
+
+<style>
+.fold { margin: 1.5rem 0; padding: .75rem 1rem; border: var(--labs-separator); border-radius: .5rem; }
+.fold summary { cursor: pointer; font-weight: bold; }
+.fold[open] summary { margin-bottom: 1rem; }
+.fold > :last-child { margin-bottom: 0; }
+</style>
+<p>A visualizer plugin is a Lua file with a <code>render</code> function. cliamp runs it in <a href="https://github.com/yuin/gopher-lua">gopher-lua</a>, a Lua 5.1 VM. While music plays, it calls <code>render</code> about 20 times per second and displays the string it returns:</p>
+  
+<figure class="highlight">
+  <figcaption>
+    <span class="icon">
+      <i class="devicon-lua-plain" title="lua"></i>
+    </span>
+    <span class="title"><a href="https://github.com/konstantindenerz/article-cliamp-visualizer/blob/e12e02a/1-hello.lua#L3-L17">1-hello.lua:3</a></span>
+  </figcaption>
+  <pre
+    tabindex="0"
+    class="chroma"
+  ><code class="language-lua" data-lang="lua"><span class="line"><span class="ln"> 3</span><span class="cl"><span class="kd">local</span> <span class="n">p</span> <span class="o">=</span> <span class="n">plugin.register</span><span class="p">({</span>
+</span></span><span class="line"><span class="ln"> 4</span><span class="cl">  <span class="n">name</span> <span class="o">=</span> <span class="s2">&#34;Mini Gibson&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="ln"> 5</span><span class="cl">  <span class="n">type</span> <span class="o">=</span> <span class="s2">&#34;visualizer&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="ln"> 6</span><span class="cl">  <span class="n">version</span> <span class="o">=</span> <span class="s2">&#34;0.1.0&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="ln"> 7</span><span class="cl">  <span class="n">description</span> <span class="o">=</span> <span class="s2">&#34;A small flight through the Gibson&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="ln"> 8</span><span class="cl"><span class="p">})</span>
+</span></span><span class="line"><span class="ln"> 9</span><span class="cl">
+</span></span><span class="line"><span class="ln">10</span><span class="cl"><span class="kr">function</span> <span class="nc">p</span><span class="p">:</span><span class="nf">render</span><span class="p">(</span><span class="n">bands</span><span class="p">,</span> <span class="n">frame</span><span class="p">,</span> <span class="n">rows</span><span class="p">,</span> <span class="n">cols</span><span class="p">)</span>
+</span></span><span class="line"><span class="ln">11</span><span class="cl">  <span class="kd">local</span> <span class="n">lines</span> <span class="o">=</span> <span class="p">{}</span>
+</span></span><span class="line"><span class="ln">12</span><span class="cl">  <span class="kr">for</span> <span class="n">row</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="n">rows</span> <span class="kr">do</span>
+</span></span><span class="line"><span class="ln">13</span><span class="cl">    <span class="kd">local</span> <span class="n">band</span> <span class="o">=</span> <span class="n">bands</span><span class="p">[(</span><span class="n">row</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">%</span> <span class="mi">10</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span>
+</span></span><span class="line"><span class="ln">14</span><span class="cl">    <span class="n">lines</span><span class="p">[</span><span class="n">row</span><span class="p">]</span> <span class="o">=</span> <span class="n">string.rep</span><span class="p">(</span><span class="s2">&#34;#&#34;</span><span class="p">,</span> <span class="n">math.floor</span><span class="p">(</span><span class="n">band</span> <span class="o">*</span> <span class="n">cols</span><span class="p">))</span>
+</span></span><span class="line"><span class="ln">15</span><span class="cl">  <span class="kr">end</span>
+</span></span><span class="line"><span class="ln">16</span><span class="cl">  <span class="kr">return</span> <span class="n">table.concat</span><span class="p">(</span><span class="n">lines</span><span class="p">,</span> <span class="s2">&#34;</span><span class="se">\n</span><span class="s2">&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="ln">17</span><span class="cl"><span class="kr">end</span></span></span></code></pre>
+</figure>
+<p>The parameter <code>bands</code> contains ten values between 0 and 1, from 20 Hz up to 20 kHz. cliamp has already converted them to a dB scale and smoothed them. A plugin never sees the samples themselves. <code>frame</code> is a counter, <code>rows</code> and <code>cols</code> are the size of the panel in cells.</p>
+<p>If you come from JavaScript or Python, these will look odd:</p>
+<ul>
+<li>Arrays start at 1, but an array is a table and takes any key, so you will also see a <code>[0]</code>.</li>
+<li><code>for i = 0, 3</code> includes the 3.</li>
+<li>A function can return several values.</li>
+<li><code>a and b or c</code> is the ternary, as long as <code>b</code> is not <code>false</code> or <code>nil</code>.</li>
+<li><code>function p:render(bands)</code> is short for <code>function p.render(self, bands)</code>.</li>
+</ul>
+<p>You don&rsquo;t have to install Lua. It&rsquo;s part of cliamp.</p>
+<p>Now copy the file and trust it:</p>
+  
+<figure class="highlight">
+  <figcaption>
+    <span class="icon">
+      <i class="devicon-bash-plain" title="sh"></i>
+    </span>
+  </figcaption>
+  <pre
+    tabindex="0"
+    class="chroma"
+  ><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">mkdir -p ~/.config/cliamp/plugins
+</span></span><span class="line"><span class="cl">cp 1-hello.lua ~/.config/cliamp/plugins/mini-gibson.lua
+</span></span><span class="line"><span class="cl">cliamp plugins trust mini-gibson</span></span></code></pre>
+</figure>
+<p>cliamp runs a plugin only if you approved exactly this content, and it loads plugins only when it starts. So after every edit you have to call <code>trust</code> again and restart the player. The following steps work the same way. Each one is a complete file that replaces <code>mini-gibson.lua</code>, and <code>-y</code> skips the question:</p>
+  
+<figure class="highlight">
+  <figcaption>
+    <span class="icon">
+      <i class="devicon-bash-plain" title="sh"></i>
+    </span>
+  </figcaption>
+  <pre
+    tabindex="0"
+    class="chroma"
+  ><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">cp 2-braille.lua ~/.config/cliamp/plugins/mini-gibson.lua <span class="o">&amp;&amp;</span> cliamp plugins trust -y mini-gibson</span></span></code></pre>
+</figure>
+<p>To see what a step adds, run <code>git diff --no-index 4-city.lua 5-glass.lua</code>.</p>
+<p>Start cliamp with some music, for example with <code>cliamp ~/Music</code>, and press <code class="shortcut-key">Space</code>
+ to play it. Press <code class="shortcut-key">v</code>
+ until you see Mini Gibson and <code class="shortcut-key">V</code>
+ for full screen. If Mini Gibson is not in the list, quit cliamp and look at the terminal. A missing <code>trust</code> is reported there when cliamp starts, in a line that begins with <code>lua plugins:</code>. A syntax error already shows up when you call <code>trust</code>. Errors that happen later in <code>render</code> are written to <code>~/.config/cliamp/plugins.log</code>, and so is everything you <code>print</code>.</p>
+<p>Every row is one band, the lowest at the top, and after ten rows the pattern starts again:</p>
+<div class="gibson-block">
+<figure class="gibson gibson-live" data-module="/js/gibson-live.min.708b82829addcf0ad7c2c785be9968823a4e9bdc8f969471d04ced4f013d0520.js" data-file="1-hello.lua" data-knobs="" data-base="/gibson/">
+  <figcaption>
+    <span class="icon"><i class="devicon-lua-plain" title="lua"></i></span>
+    <span class="title">1-hello.lua</span>
+    <span class="status" aria-live="polite"></span>
+    <span class="switch" role="group" aria-label="View" hidden>
+      <button type="button" aria-pressed="true">Frame</button>
+      <button type="button" class="live" aria-pressed="false">Live</button>
+    </span>
+  </figcaption>
+  <div class="stage" style="aspect-ratio: 1680 / 920">
+<pre class="gibson-frame">#########################################
+###################################
+########################
+################
+################
+
+##
+###
+####
+####
+#########################################
+###################################
+########################
+################</pre>
+
+  </div>
+</figure>
+</div>
+<link rel="stylesheet" href="/css/gibson.min.43350e81734b1fe7160d926fa013934876254bdb0125101a4b6548488f9b25aa.css">
+<script type="module" src="/js/gibson-loader.min.750b8ccd05f3bc188749f5427c4f3bab7c5f6c25da7a9db98ebec3d7beac731d.js"></script>
+
+
+<h2 id="step-2-eight-pixels-per-cell">Step 2: Eight Pixels per Cell</h2>
+<p>Unicode contains all 256 Braille patterns, from U+2800 to U+28FF. A pattern has two columns with four dots each, and every dot stands for one bit. The sum of the bits is added to U+2800. Try it out:</p>
+<div class="braille-cell" id="braille-cell"><pre>1 · 8
+2 · 16
+4 · 32
+64 · 128</pre></div>
+<style>
+.braille-cell { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem 2.5rem; margin: 2rem 0; padding: 1.5rem; border-radius: .5rem; background: var(--labs-sys-color-highlight); color: var(--labs-sys-color-text); }
+.braille-cell .dots { display: grid; grid-template-columns: repeat(2, 4rem); gap: .5rem; }
+.braille-cell .dots button { height: 2.75rem; font: inherit; font-family: monospace; cursor: pointer; border-radius: 1.4rem; border: 2px solid currentColor; background: transparent; color: inherit; }
+.braille-cell .dots button:nth-child(n + 7) { margin-top: .75rem; }
+.braille-cell .dots button[aria-pressed="true"] { background: var(--labs-sys-color-text); color: var(--labs-sys-color-background); }
+.braille-cell .dots button:focus-visible { outline: 3px solid var(--labs-sys-color-primary); outline-offset: 2px; }
+.braille-cell .glyph { font: 6rem/1 monospace; min-width: 4rem; text-align: center; }
+.braille-cell .sum { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 1.25rem; margin: 0; font-family: monospace; line-height: 1.8; }
+.braille-cell .sum dt { opacity: .7; }
+.braille-cell .sum dd { margin: 0; }
+.highlight .chroma .ln { user-select: none; -webkit-user-select: none; margin-right: 1em; padding: 0; color: inherit; opacity: .8; }
+@media (min-width: 48rem) { .highlight { font-size: .875rem; } }
+@media (max-width: 37.5rem) { .braille-cell .sum { font-size: .875rem; } .highlight { font-size: .75rem; line-height: 1.25rem; } .highlight pre.chroma { white-space: pre; overflow-x: auto; } }
+</style>
+<script>
+(() => {
+  const DOT = [1, 8, 2, 16, 4, 32, 64, 128];
+  const on = new Set([1, 8, 2, 4]);
+  const root = document.getElementById('braille-cell');
+  root.innerHTML = '<div class="dots" role="group" aria-label="Dots of a Braille character"></div><div class="glyph" aria-hidden="true"></div><dl class="sum" aria-live="polite"></dl>';
+  const [dots, glyph, sum] = root.children;
+  const show = () => {
+    const bits = DOT.filter((bit) => on.has(bit)).sort((a, b) => a - b);
+    const mask = bits.reduce((a, b) => a + b, 0);
+    glyph.textContent = String.fromCharCode(0x2800 + mask);
+    const hex = mask.toString(16).toUpperCase().padStart(2, '0');
+    const binary = mask.toString(2).padStart(8, '0');
+    const rows = {
+      'sum': (bits.length > 1 ? `${bits.join(' + ')} = ` : '') + mask,
+      'binary': `${binary.slice(0, 4)} ${binary.slice(4)}`,
+      'hex': `0x${hex}`,
+      'code point': `U+2800 + 0x${hex} = U+28${hex}`,
+      'UTF-8': [0xE2, 0xA0 + (mask >> 6), 0x80 + (mask & 63)].map((byte) => byte.toString(16).toUpperCase()).join(' '),
+    };
+    sum.innerHTML = Object.entries(rows).map(([name, value]) => `<dt>${name}</dt><dd>${value}</dd>`).join('');
+  };
+  DOT.forEach((bit) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = bit;
+    button.setAttribute('aria-pressed', on.has(bit));
+    button.addEventListener('click', () => {
+      on.has(bit) ? on.delete(bit) : on.add(bit);
+      button.setAttribute('aria-pressed', on.has(bit));
+      show();
+    });
+    dots.append(button);
+  });
+  show();
+})();
+</script>
+<p>The values run down the left column (1, 2, 4) and then down the right one (8, 16, 32). These are the six dots of the original Braille. The bottom row was added later and got the next two values, 64 and 128. <code>DOT</code> lists them row by row. That&rsquo;s why they look mixed up in the code below.</p>
+<p>Lua 5.1 has no functions for Unicode. cliamp adds a <code>utf8.char</code> for exactly this case, but I didn&rsquo;t want a function call per cell, so I create the three UTF-8 bytes of all patterns once. The first byte is always the same, the two dots of the bottom row end up in the second byte and the other six in the third. <code>floor</code> is <code>math.floor</code>. The files keep such functions in locals at the top:</p>
+  
+<figure class="highlight">
+  <figcaption>
+    <span class="icon">
+      <i class="devicon-lua-plain" title="lua"></i>
+    </span>
+    <span class="title"><a href="https://github.com/konstantindenerz/article-cliamp-visualizer/blob/e12e02a/2-braille.lua#L14-L21">2-braille.lua:14</a></span>
+  </figcaption>
+  <pre
+    tabindex="0"
+    class="chroma"
+  ><code class="language-lua" data-lang="lua"><span class="line"><span class="ln">14</span><span class="cl"><span class="c1">-- Bit of each dot in a cell, row by row.</span>
+</span></span><span class="line"><span class="ln">15</span><span class="cl"><span class="kd">local</span> <span class="n">DOT</span> <span class="o">=</span> <span class="p">{</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">32</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="mi">128</span> <span class="p">}</span>
+</span></span><span class="line"><span class="ln">16</span><span class="cl">
+</span></span><span class="line"><span class="ln">17</span><span class="cl"><span class="c1">-- The 256 Braille characters in UTF-8, by their dots.</span>
+</span></span><span class="line"><span class="ln">18</span><span class="cl"><span class="kd">local</span> <span class="n">GLYPH</span> <span class="o">=</span> <span class="p">{}</span>
+</span></span><span class="line"><span class="ln">19</span><span class="cl"><span class="kr">for</span> <span class="n">mask</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">255</span> <span class="kr">do</span>
+</span></span><span class="line"><span class="ln">20</span><span class="cl">  <span class="n">GLYPH</span><span class="p">[</span><span class="n">mask</span><span class="p">]</span> <span class="o">=</span> <span class="n">string.char</span><span class="p">(</span><span class="mh">0xE2</span><span class="p">,</span> <span class="mh">0xA0</span> <span class="o">+</span> <span class="n">floor</span><span class="p">(</span><span class="n">mask</span> <span class="o">/</span> <span class="mi">64</span><span class="p">),</span> <span class="mh">0x80</span> <span class="o">+</span> <span class="n">mask</span> <span class="o">%</span> <span class="mi">64</span><span class="p">)</span>
+</span></span><span class="line"><span class="ln">21</span><span class="cl"><span class="kr">end</span></span></span></code></pre>
+</figure>
+<p>The canvas <code>dots</code> is an array with one number per cell. <code>rows</code> and <code>cols</code> are the size of the panel, <code>w</code> and <code>h</code> its size in dots, so two per column and four per row. To set a dot I look up its cell and add the bit, unless it&rsquo;s already there. Lua 5.1 has no bit operators either, so I check this with a modulo:</p>
+  
+<figure class="highlight">
+  <figcaption>
+    <span class="icon">
+      <i class="devicon-lua-plain" title="lua"></i>
+    </span>
+    <span class="title"><a href="https://github.com/konstantindenerz/article-cliamp-visualizer/blob/e12e02a/2-braille.lua#L34-L43">2-braille.lua:34</a></span>
+  </figcaption>
+  <pre
+    tabindex="0"
+    class="chroma"
+  ><code class="language-lua" data-lang="lua"><span class="line"><span class="ln">34</span><span class="cl"><span class="kd">local</span> <span class="kr">function</span> <span class="nf">set</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+</span></span><span class="line"><span class="ln">35</span><span class="cl">  <span class="kr">if</span> <span class="n">x</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">x</span> <span class="o">&gt;=</span> <span class="n">w</span> <span class="ow">or</span> <span class="n">y</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">y</span> <span class="o">&gt;=</span> <span class="n">h</span> <span class="kr">then</span>
+</span></span><span class="line"><span class="ln">36</span><span class="cl">    <span class="kr">return</span>
+</span></span><span class="line"><span class="ln">37</span><span class="cl">  <span class="kr">end</span>
+</span></span><span class="line"><span class="ln">38</span><span class="cl">  <span class="kd">local</span> <span class="n">c</span> <span class="o">=</span> <span class="n">floor</span><span class="p">(</span><span class="n">y</span> <span class="o">/</span> <span class="mi">4</span><span class="p">)</span> <span class="o">*</span> <span class="n">cols</span> <span class="o">+</span> <span class="n">floor</span><span class="p">(</span><span class="n">x</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span>
+</span></span><span class="line"><span class="ln">39</span><span class="cl">  <span class="kd">local</span> <span class="n">bit</span> <span class="o">=</span> <span class="n">DOT</span><span class="p">[</span><span class="n">y</span> <span class="o">%</span> <span class="mi">4</span> <span class="o">*</span> <span class="mi">2</span> <span class="o">+</span> <span class="n">x</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span>
+</span></span><span class="line"><span class="ln">40</span><span class="cl">  <span class="kr">if</span> <span class="n">dots</span><span class="p">[</span><span class="n">c</span><span class="p">]</span> <span class="o">%</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">bit</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">bit</span> <span class="kr">then</span>
+</span></span><span class="line"><span class="ln">41</span><span class="cl">    <span class="n">dots</span><span class="p">[</span><span class="n">c</span><span class="p">]</span> <span class="o">=</span> <span class="n">dots</span><span class="p">[</span><span class="n">c</span><span class="p">]</span> <span class="o">+</span> <span class="n">bit</span>
+</span></span><span class="line"><span class="ln">42</span><span class="cl">  <span class="kr">end</span>
+</span></span><span class="line"><span class="ln">43</span><span class="cl"><span class="kr">end</span></span></span></code></pre>
+</figure>
+<p>With <code>dots[c] = 5</code> and <code>bit = 4</code>, <code>5 % 8</code> is 5 and not less than 4, so the dot is already set.</p>
+<p>A cell is about twice as high as it is wide, so the dots are almost square. In full screen my terminal has 140 × 40 cells, which gives me 280 × 160 dots. The function <code>encode</code> turns the numbers into characters, <code>out</code> holds one row at a time:</p>
+  
+<figure class="highlight">
+  <figcaption>
+    <span class="icon">
+      <i class="devicon-lua-plain" title="lua"></i>
+    </span>
+    <span class="title"><a href="https://github.com/konstantindenerz/article-cliamp-visualizer/blob/e12e02a/2-braille.lua#L45-L54">2-braille.lua:45</a></span>
+  </figcaption>
+  <pre
+    tabindex="0"
+    class="chroma"
+  ><code class="language-lua" data-lang="lua"><span class="line"><span class="ln">45</span><span class="cl"><span class="kd">local</span> <span class="kr">function</span> <span class="nf">encode</span><span class="p">()</span>
+</span></span><span class="line"><span class="ln">46</span><span class="cl">  <span class="kd">local</span> <span class="n">lines</span> <span class="o">=</span> <span class="p">{}</span>
+</span></span><span class="line"><span class="ln">47</span><span class="cl">  <span class="kr">for</span> <span class="n">row</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="n">rows</span> <span class="o">-</span> <span class="mi">1</span> <span class="kr">do</span>
+</span></span><span class="line"><span class="ln">48</span><span class="cl">    <span class="kr">for</span> <span class="n">col</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="n">cols</span> <span class="kr">do</span>
+</span></span><span class="line"><span class="ln">49</span><span class="cl">      <span class="n">out</span><span class="p">[</span><span class="n">col</span><span class="p">]</span> <span class="o">=</span> <span class="n">GLYPH</span><span class="p">[</span><span class="n">dots</span><span class="p">[</span><span class="n">row</span> <span class="o">*</span> <span class="n">cols</span> <span class="o">+</span> <span class="n">col</span><span class="p">]]</span>
+</span></span><span class="line"><span class="ln">50</span><span class="cl">    <span class="kr">end</span>
+</span></span><span class="line"><span class="ln">51</span><span class="cl">    <span class="n">lines</span><span class="p">[</span><span class="n">row</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">table.concat</span><span class="p">(</span><span class="n">out</span><span class="p">,</span> <span class="s2">&#34;&#34;</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">cols</span><span class="p">)</span>
+</span></span><span class="line"><span class="ln">52</span><span class="cl">  <span class="kr">end</span>
+</span></span><span class="line"><span class="ln">53</span><span class="cl">  <span class="kr">return</span> <span class="n">table.concat</span><span class="p">(</span><span class="n">lines</span><span class="p">,</span> <span class="s2">&#34;</span><span class="se">\n</span><span class="s2">&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="ln">54</span><span class="cl"><span class="kr">end</span></span></span></code></pre>
+</figure>
+<p>As a first test, <a href="https://github.com/konstantindenerz/article-cliamp-visualizer/blob/e12e02a/2-braille.lua">2-braille.lua</a> draws a sine wave with a different amplitude for each band, so it jumps where two bands meet:</p>
+<div class="gibson-block">
+<figure class="gibson gibson-live" data-module="/js/gibson-live.min.708b82829addcf0ad7c2c785be9968823a4e9bdc8f969471d04ced4f013d0520.js" data-file="2-braille.lua" data-knobs="" data-base="/gibson/">
+  <figcaption>
+    <span class="icon"><i class="devicon-lua-plain" title="lua"></i></span>
+    <span class="title">2-braille.lua</span>
+    <span class="status" aria-live="polite"></span>
+    <span class="switch" role="group" aria-label="View" hidden>
+      <button type="button" aria-pressed="true">Still</button>
+      <button type="button" class="live" aria-pressed="false">Live</button>
+    </span>
+  </figcaption>
+  <div class="stage" style="aspect-ratio: 1680 / 920">
+    <picture class="labs-variant-default">
+      <source srcset="http://localhost:4200/images/gibson/step-2.cff9dd36a929b57303be0462f76148c99f71e0fcde87a55e597e640d7e213c6165eafd68cd46890cc87013f22e41e146075ab8da5a7e6490f5b85c952635d60e.webp" type="image/webp">
+      <source srcset="http://localhost:4200/images/gibson/step-2.fe7a6720806fe91b0f37468ce0210881d975e05855e461b933786e9c9cc5e4a98327a7d304c169dfac8b6ca1cd46f3a3418a2f8c47796fcd47d0cb437ef0de73.jpg" type="image/jpeg">
+      <img src="http://localhost:4200/images/gibson/step-2.fe7a6720806fe91b0f37468ce0210881d975e05855e461b933786e9c9cc5e4a98327a7d304c169dfac8b6ca1cd46f3a3418a2f8c47796fcd47d0cb437ef0de73.jpg" alt="A sine wave of Braille dots" loading="lazy">
+    </picture>
+    <picture class="labs-variant-synthwave">
+      <source srcset="http://localhost:4200/images/gibson/step-2-synthwave.d1f357cafd0f8cc33323df5bc97849592101cd84de8f61ca41a54389b8f0915927909fb9cafc746e68ee29e5fc4763dc063f10bb7dc8d63f225063ae2d2bbfda.webp" type="image/webp">
+      <source srcset="http://localhost:4200/images/gibson/step-2-synthwave.8a53c7f9d71f1ec88d6b371e70fe7fbed3aa17b0e92554502e8a4809e25fabb1292d441ad07b56bb53a45ac0297ed45a10b3b9cff59d5e0187affa0c96d65423.jpg" type="image/jpeg">
+      <img src="http://localhost:4200/images/gibson/step-2-synthwave.8a53c7f9d71f1ec88d6b371e70fe7fbed3aa17b0e92554502e8a4809e25fabb1292d441ad07b56bb53a45ac0297ed45a10b3b9cff59d5e0187affa0c96d65423.jpg" alt="A sine wave of Braille dots" loading="lazy">
+    </picture>
+  </div>
+</figure>
+<div class="image-subtitle">A sine wave of Braille dots</div>
+</div>
+<link rel="stylesheet" href="/css/gibson.min.43350e81734b1fe7160d926fa013934876254bdb0125101a4b6548488f9b25aa.css">
+<script type="module" src="/js/gibson-loader.min.750b8ccd05f3bc188749f5427c4f3bab7c5f6c25da7a9db98ebec3d7beac731d.js"></script>
+
+
+<p>From the next step on you want full screen (<code class="shortcut-key">V</code>
+). The normal panel is only seven rows high.</p>
+<h2 id="step-3-a-camera">Step 3: A Camera</h2>
+<p>In the world x points to the right, y up and z along the street. A tower is one unit wide. For the perspective I divide x and y by the distance z. Something that is twice as far away is drawn half as far from the center. Here is the camera from the side:</p>
+<figure class="sketch small">
+<svg viewBox="0 0 460 214" role="img" aria-label="The camera from the side. The eye is at the height EYE above the ground and looks along z. The screen stands at the distance focal in front of it. A ray from the eye to a point at the distance z, which is y minus EYE above the eye, crosses the screen at focal times y minus EYE divided by z above its center.">
+<path class="line muted" d="M16 160H444"/>
+<path class="guide" d="M70 110H392M70 110V208M170 160V186M370 30V208"/>
+<path class="line" d="M170 34V160"/>
+<path class="line muted" d="M70 110L370 30"/>
+<path class="keep" d="M170 110V83.3"/>
+<circle cx="70" cy="110" r="3.5"/><circle cx="370" cy="30" r="3.5"/>
+<circle class="cut" cx="170" cy="83.3" r="4.5"/>
+<text x="64" y="100" text-anchor="end">eye</text>
+<text x="170" y="24" text-anchor="middle">screen</text>
+<text x="370" y="18" text-anchor="middle">point</text>
+<text x="182" y="103">focal · (y − EYE) / z</text>
+<path class="line" d="M50 110V160M46 110h8M46 160h8M392 30V110M388 30h8M388 110h8M70 182H170M70 178v8M170 178v8M70 204H370M70 200v8M370 200v8"/>
+<text x="42" y="139" text-anchor="end">EYE</text>
+<text x="402" y="74">y − EYE</text>
+<text x="120" y="176" text-anchor="middle">focal</text>
+<text x="270" y="198" text-anchor="middle">z</text>
+</svg>
+</figure>
+<style>
+.sketch { margin: 2rem 0; }
+.sketch .scroll { overflow-x: auto; }
+.sketch svg { display: block; width: 100%; min-width: 36rem; height: auto; font-size: 13px; fill: currentColor; }
+.sketch.small svg { min-width: 0; max-width: 30rem; margin: 0 auto; }
+.sketch .line { fill: none; stroke: currentColor; }
+.sketch .muted { opacity: .6; }
+.sketch .guide { fill: none; stroke: currentColor; stroke-dasharray: 3 4; opacity: .4; }
+.sketch .keep { fill: none; stroke: var(--labs-sys-color-primary); stroke-width: 4; }
+.sketch .cut { fill: var(--labs-sys-color-primary); }
+.sketch .grid { fill: none; stroke: currentColor; opacity: .25; }
+.sketch .dots { fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; opacity: .6; }
+.sketch .tint { fill: var(--labs-sys-color-primary); opacity: .3; }
+.sketch .halo { paint-order: stroke; stroke: var(--labs-sys-color-background); stroke-width: 4px; }
+</style>
+<p><code>project</code> does this for x and y:</p>
+  
+<figure class="highlight">
+  <figcaption>
+    <span class="icon">
+      <i class="devicon-lua-plain" title="lua"></i>
+    </span>
+    <span class="title"><a href="https://github.com/konstantindenerz/article-cliamp-visualizer/blob/e12e02a/3-camera.lua#L58-L67">3-camera.lua:58</a></span>
+  </figcaption>
+  <pre
+    tabindex="0"
+    class="chroma"
+  ><code class="language-lua" data-lang="lua"><span class="line"><span class="ln">58</span><span class="cl"><span class="kd">local</span> <span class="n">NEAR</span> <span class="o">=</span> <span class="mf">0.12</span> <span class="c1">-- nothing closer than this is drawn</span>
+</span></span><span class="line"><span class="ln">59</span><span class="cl"><span class="kd">local</span> <span class="n">EYE</span> <span class="o">=</span> <span class="mf">0.9</span> <span class="c1">-- height of the camera</span>
+</span></span><span class="line"><span class="ln">60</span><span class="cl"><span class="kd">local</span> <span class="n">SPEED</span> <span class="o">=</span> <span class="mf">0.15</span> <span class="c1">-- distance per frame</span>
+</span></span><span class="line"><span class="ln">61</span><span class="cl">
+</span></span><span class="line"><span class="ln">62</span><span class="cl"><span class="kd">local</span> <span class="n">ez</span><span class="p">,</span> <span class="n">focal</span> <span class="c1">-- camera position along the street, focal length in dots</span>
+</span></span><span class="line"><span class="ln">63</span><span class="cl">
+</span></span><span class="line"><span class="ln">64</span><span class="cl"><span class="c1">-- From the world to the screen. z is the distance from the camera.</span>
+</span></span><span class="line"><span class="ln">65</span><span class="cl"><span class="kd">local</span> <span class="kr">function</span> <span class="nf">project</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">)</span>
+</span></span><span class="line"><span class="ln">66</span><span class="cl">  <span class="kr">return</span> <span class="n">w</span> <span class="o">/</span> <span class="mi">2</span> <span class="o">+</span> <span class="n">focal</span> <span class="o">*</span> <span class="n">x</span> <span class="o">/</span> <span class="n">z</span><span class="p">,</span> <span class="n">h</span> <span class="o">/</span> <span class="mi">2</span> <span class="o">-</span> <span class="n">focal</span> <span class="o">*</span> <span class="p">(</span><span class="n">y</span> <span class="o">-</span> <span class="n">EYE</span><span class="p">)</span> <span class="o">/</span> <span class="n">z</span>
+</span></span><span class="line"><span class="ln">67</span><span class="cl"><span class="kr">end</span></span></span></code></pre>
+</figure>
+<p><code>w / 2</code> and <code>h / 2</code> are the center of the panel, and the minus after <code>h / 2</code> is there because y grows downwards on the screen. <code>focal</code> is the zoom, and <code>render</code> sets it to 1.4 times the height of the panel, but between 30% and 60% of its width. My camera only flies straight ahead, so I subtract its position <code>ez</code> from z and don&rsquo;t need a rotation or a matrix in this version.</p>
+<p>Everything is drawn with lines in 3D, and there are two cases I had to take care of:</p>
+<ul>
+<li>Behind the camera z is negative, which flips the sign, and the line would run through the whole picture in the wrong direction. I cut the line at a plane right in front of the camera before it&rsquo;s projected.</li>
+<li>A line on the ground next to the camera can have thousands of dots, and most of them are outside of the panel. I clip it to the four edges with the <a href="https://en.wikipedia.org/wiki/Liang%E2%80%93Barsky_algorithm">Liang–Barsky algorithm</a>, so only the visible part costs time.</li>
+</ul>
+<p><code>line</code> draws one line between two points in the world and handles both cases. Every point of the line is a + t · (b − a), so t is 0 at a and 1 at b. <code>t0</code> and <code>t1</code> are the ends of the part we can see:</p>
+  
+<figure class="highlight">
+  <figcaption>
+    <span class="icon">
+      <i class="devicon-lua-plain" title="lua"></i>
+    </span>
+    <span class="title"><a href="https://github.com/konstantindenerz/article-cliamp-visualizer/blob/e12e02a/3-camera.lua#L80-L106">3-camera.lua:80</a></span>
+  </figcaption>
+  <pre
+    tabindex="0"
+    class="chroma"
+  ><code class="language-lua" data-lang="lua"><span class="line"><span class="ln"> 80</span><span class="cl"><span class="kd">local</span> <span class="kr">function</span> <span class="nf">line</span><span class="p">(</span><span class="n">x0</span><span class="p">,</span> <span class="n">y0</span><span class="p">,</span> <span class="n">z0</span><span class="p">,</span> <span class="n">x1</span><span class="p">,</span> <span class="n">y1</span><span class="p">,</span> <span class="n">z1</span><span class="p">)</span>
+</span></span><span class="line"><span class="ln"> 81</span><span class="cl">  <span class="n">z0</span><span class="p">,</span> <span class="n">z1</span> <span class="o">=</span> <span class="n">z0</span> <span class="o">-</span> <span class="n">ez</span><span class="p">,</span> <span class="n">z1</span> <span class="o">-</span> <span class="n">ez</span>
+</span></span><span class="line"><span class="ln"> 82</span><span class="cl">  <span class="kr">if</span> <span class="n">z0</span> <span class="o">&gt;</span> <span class="n">z1</span> <span class="kr">then</span>
+</span></span><span class="line"><span class="ln"> 83</span><span class="cl">    <span class="n">x0</span><span class="p">,</span> <span class="n">y0</span><span class="p">,</span> <span class="n">z0</span><span class="p">,</span> <span class="n">x1</span><span class="p">,</span> <span class="n">y1</span><span class="p">,</span> <span class="n">z1</span> <span class="o">=</span> <span class="n">x1</span><span class="p">,</span> <span class="n">y1</span><span class="p">,</span> <span class="n">z1</span><span class="p">,</span> <span class="n">x0</span><span class="p">,</span> <span class="n">y0</span><span class="p">,</span> <span class="n">z0</span>
+</span></span><span class="line"><span class="ln"> 84</span><span class="cl">  <span class="kr">end</span>
+</span></span><span class="line"><span class="ln"> 85</span><span class="cl">  <span class="kr">if</span> <span class="n">z1</span> <span class="o">&lt;</span> <span class="n">NEAR</span> <span class="kr">then</span>
+</span></span><span class="line"><span class="ln"> 86</span><span class="cl">    <span class="kr">return</span> <span class="c1">-- behind the camera</span>
+</span></span><span class="line"><span class="ln"> 87</span><span class="cl">  <span class="kr">elseif</span> <span class="n">z0</span> <span class="o">&lt;</span> <span class="n">NEAR</span> <span class="kr">then</span>
+</span></span><span class="line"><span class="ln"> 88</span><span class="cl">    <span class="kd">local</span> <span class="n">t</span> <span class="o">=</span> <span class="p">(</span><span class="n">NEAR</span> <span class="o">-</span> <span class="n">z0</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">z1</span> <span class="o">-</span> <span class="n">z0</span><span class="p">)</span>
+</span></span><span class="line"><span class="ln"> 89</span><span class="cl">    <span class="n">x0</span><span class="p">,</span> <span class="n">y0</span><span class="p">,</span> <span class="n">z0</span> <span class="o">=</span> <span class="n">x0</span> <span class="o">+</span> <span class="p">(</span><span class="n">x1</span> <span class="o">-</span> <span class="n">x0</span><span class="p">)</span> <span class="o">*</span> <span class="n">t</span><span class="p">,</span> <span class="n">y0</span> <span class="o">+</span> <span class="p">(</span><span class="n">y1</span> <span class="o">-</span> <span class="n">y0</span><span class="p">)</span> <span class="o">*</span> <span class="n">t</span><span class="p">,</span> <span class="n">NEAR</span>
+</span></span><span class="line"><span class="ln"> 90</span><span class="cl">  <span class="kr">end</span>
+</span></span><span class="line"><span class="ln"> 91</span><span class="cl">  <span class="kd">local</span> <span class="n">ax</span><span class="p">,</span> <span class="n">ay</span> <span class="o">=</span> <span class="n">project</span><span class="p">(</span><span class="n">x0</span><span class="p">,</span> <span class="n">y0</span><span class="p">,</span> <span class="n">z0</span><span class="p">)</span>
+</span></span><span class="line"><span class="ln"> 92</span><span class="cl">  <span class="kd">local</span> <span class="n">bx</span><span class="p">,</span> <span class="n">by</span> <span class="o">=</span> <span class="n">project</span><span class="p">(</span><span class="n">x1</span><span class="p">,</span> <span class="n">y1</span><span class="p">,</span> <span class="n">z1</span><span class="p">)</span>
+</span></span><span class="line"><span class="ln"> 93</span><span class="cl">  <span class="kd">local</span> <span class="n">dx</span><span class="p">,</span> <span class="n">dy</span> <span class="o">=</span> <span class="n">bx</span> <span class="o">-</span> <span class="n">ax</span><span class="p">,</span> <span class="n">by</span> <span class="o">-</span> <span class="n">ay</span>
+</span></span><span class="line"><span class="ln"> 94</span><span class="cl">  <span class="kd">local</span> <span class="n">t0</span><span class="p">,</span> <span class="n">t1</span> <span class="o">=</span> <span class="n">clip</span><span class="p">(</span><span class="o">-</span><span class="n">dx</span><span class="p">,</span> <span class="n">ax</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="c1">-- left</span>
+</span></span><span class="line"><span class="ln"> 95</span><span class="cl">  <span class="n">t0</span><span class="p">,</span> <span class="n">t1</span> <span class="o">=</span> <span class="n">clip</span><span class="p">(</span><span class="n">dx</span><span class="p">,</span> <span class="n">w</span> <span class="o">-</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">ax</span><span class="p">,</span> <span class="n">t0</span><span class="p">,</span> <span class="n">t1</span><span class="p">)</span> <span class="c1">-- right</span>
+</span></span><span class="line"><span class="ln"> 96</span><span class="cl">  <span class="n">t0</span><span class="p">,</span> <span class="n">t1</span> <span class="o">=</span> <span class="n">clip</span><span class="p">(</span><span class="o">-</span><span class="n">dy</span><span class="p">,</span> <span class="n">ay</span><span class="p">,</span> <span class="n">t0</span><span class="p">,</span> <span class="n">t1</span><span class="p">)</span> <span class="c1">-- top</span>
+</span></span><span class="line"><span class="ln"> 97</span><span class="cl">  <span class="n">t0</span><span class="p">,</span> <span class="n">t1</span> <span class="o">=</span> <span class="n">clip</span><span class="p">(</span><span class="n">dy</span><span class="p">,</span> <span class="n">h</span> <span class="o">-</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">ay</span><span class="p">,</span> <span class="n">t0</span><span class="p">,</span> <span class="n">t1</span><span class="p">)</span> <span class="c1">-- bottom</span>
+</span></span><span class="line"><span class="ln"> 98</span><span class="cl">  <span class="kr">if</span> <span class="n">t0</span> <span class="o">&gt;</span> <span class="n">t1</span> <span class="kr">then</span>
+</span></span><span class="line"><span class="ln"> 99</span><span class="cl">    <span class="kr">return</span> <span class="c1">-- outside of the panel</span>
+</span></span><span class="line"><span class="ln">100</span><span class="cl">  <span class="kr">end</span>
+</span></span><span class="line"><span class="ln">101</span><span class="cl">  <span class="n">ax</span><span class="p">,</span> <span class="n">ay</span><span class="p">,</span> <span class="n">dx</span><span class="p">,</span> <span class="n">dy</span> <span class="o">=</span> <span class="n">ax</span> <span class="o">+</span> <span class="n">dx</span> <span class="o">*</span> <span class="n">t0</span><span class="p">,</span> <span class="n">ay</span> <span class="o">+</span> <span class="n">dy</span> <span class="o">*</span> <span class="n">t0</span><span class="p">,</span> <span class="n">dx</span> <span class="o">*</span> <span class="p">(</span><span class="n">t1</span> <span class="o">-</span> <span class="n">t0</span><span class="p">),</span> <span class="n">dy</span> <span class="o">*</span> <span class="p">(</span><span class="n">t1</span> <span class="o">-</span> <span class="n">t0</span><span class="p">)</span>
+</span></span><span class="line"><span class="ln">102</span><span class="cl">  <span class="kd">local</span> <span class="n">steps</span> <span class="o">=</span> <span class="n">floor</span><span class="p">(</span><span class="n">max</span><span class="p">(</span><span class="n">abs</span><span class="p">(</span><span class="n">dx</span><span class="p">),</span> <span class="n">abs</span><span class="p">(</span><span class="n">dy</span><span class="p">)))</span> <span class="o">+</span> <span class="mi">1</span>
+</span></span><span class="line"><span class="ln">103</span><span class="cl">  <span class="kr">for</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="n">steps</span> <span class="kr">do</span>
+</span></span><span class="line"><span class="ln">104</span><span class="cl">    <span class="n">set</span><span class="p">(</span><span class="n">floor</span><span class="p">(</span><span class="n">ax</span> <span class="o">+</span> <span class="n">dx</span> <span class="o">*</span> <span class="n">i</span> <span class="o">/</span> <span class="n">steps</span><span class="p">),</span> <span class="n">floor</span><span class="p">(</span><span class="n">ay</span> <span class="o">+</span> <span class="n">dy</span> <span class="o">*</span> <span class="n">i</span> <span class="o">/</span> <span class="n">steps</span><span class="p">))</span>
+</span></span><span class="line"><span class="ln">105</span><span class="cl">  <span class="kr">end</span>
+</span></span><span class="line"><span class="ln">106</span><span class="cl"><span class="kr">end</span></span></span></code></pre>
+</figure>
+<p>The swap at the top puts the nearer point first, so only this one has to be cut. The loop at the end goes along the line in steps of at most one dot.</p>
+<p><code>clip</code> takes care of one edge, and every call can only shorten what the one before has left:</p>
+  
+<figure class="highlight">
+  <figcaption>
+    <span class="icon">
+      <i class="devicon-lua-plain" title="lua"></i>
+    </span>
+    <span class="title"><a href="https://github.com/konstantindenerz/article-cliamp-visualizer/blob/e12e02a/3-camera.lua#L69-L78">3-camera.lua:69</a></span>
+  </figcaption>
+  <pre
+    tabindex="0"
+    class="chroma"
+  ><code class="language-lua" data-lang="lua"><span class="line"><span class="ln">69</span><span class="cl"><span class="c1">-- Narrows the part t0..t1 of a line to one side of an edge. d is how far the</span>
+</span></span><span class="line"><span class="ln">70</span><span class="cl"><span class="c1">-- line moves towards the edge, q how far away the edge is at its start.</span>
+</span></span><span class="line"><span class="ln">71</span><span class="cl"><span class="kd">local</span> <span class="kr">function</span> <span class="nf">clip</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">q</span><span class="p">,</span> <span class="n">t0</span><span class="p">,</span> <span class="n">t1</span><span class="p">)</span>
+</span></span><span class="line"><span class="ln">72</span><span class="cl">  <span class="kr">if</span> <span class="n">d</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="kr">then</span>
+</span></span><span class="line"><span class="ln">73</span><span class="cl">    <span class="kr">return</span> <span class="n">max</span><span class="p">(</span><span class="n">t0</span><span class="p">,</span> <span class="n">q</span> <span class="o">/</span> <span class="n">d</span><span class="p">),</span> <span class="n">t1</span>
+</span></span><span class="line"><span class="ln">74</span><span class="cl">  <span class="kr">elseif</span> <span class="n">d</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="kr">then</span>
+</span></span><span class="line"><span class="ln">75</span><span class="cl">    <span class="kr">return</span> <span class="n">t0</span><span class="p">,</span> <span class="n">min</span><span class="p">(</span><span class="n">t1</span><span class="p">,</span> <span class="n">q</span> <span class="o">/</span> <span class="n">d</span><span class="p">)</span>
+</span></span><span class="line"><span class="ln">76</span><span class="cl">  <span class="kr">end</span>
+</span></span><span class="line"><span class="ln">77</span><span class="cl">  <span class="kr">return</span> <span class="n">t0</span><span class="p">,</span> <span class="n">q</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="o">-</span><span class="mi">1</span> <span class="ow">or</span> <span class="n">t1</span>
+</span></span><span class="line"><span class="ln">78</span><span class="cl"><span class="kr">end</span></span></span></code></pre>
+</figure>
+<div class="gibson-block gibson-clipline" data-module="/js/gibson-clipline.min.1efa0aabddcc0fc0921bf6425004bc6c75fb7b383328546fd52722cf3d053f0c.js" data-base="/gibson/">
+<figure class="sketch">
+<div class="scroll">
+<svg viewBox="0 0 640 212" role="img" aria-label="A line from a to b that starts left of the panel and ends right of it. t is 0 at a and 1 at b. The line enters the panel at t0 and leaves it at t1, and only this part is drawn. For the right edge q is the way from a to the edge and d the whole way from a to b, so t1 is q divided by d.">
+<text x="20" y="22">right edge: t1 = q / d</text>
+<rect class="line" x="200" y="40" width="280" height="110"/>
+<text class="muted" x="208" y="56">panel</text>
+<path class="guide" data-part="guide" d="M90 128V200M480 150V176M590 62V200"/>
+<path class="line muted" data-part="whole" d="M90 128L590 62"/>
+<path class="keep" data-part="keep" d="M200 113.5L480 76.5"/>
+<circle data-part="a" cx="90" cy="128" r="3.5"/><circle data-part="b" cx="590" cy="62" r="3.5"/>
+<circle class="cut" data-part="cut0" cx="200" cy="113.5" r="4.5"/><circle class="cut" data-part="cut1" cx="480" cy="76.5" r="4.5"/>
+<text data-part="label-a" x="90" y="116" text-anchor="middle">a, t = 0</text>
+<text data-part="label-b" x="590" y="50" text-anchor="middle">b, t = 1</text>
+<text data-part="t0" x="192" y="104" text-anchor="end">t0</text>
+<text data-part="t1" x="490" y="96">t1</text>
+<path class="line" data-part="spans" d="M90 172H480M90 168v8M480 168v8M90 196H590M90 192v8M590 192v8"/>
+<text data-part="q" x="285" y="166" text-anchor="middle">q</text>
+<text data-part="d" x="340" y="190" text-anchor="middle">d</text>
+<circle data-part="grip-a" cx="90" cy="128" r="16" tabindex="0" role="button" aria-label="Point a. Drag it or move it with the arrow keys." style="display: none"/>
+<circle data-part="grip-b" cx="590" cy="62" r="16" tabindex="0" role="button" aria-label="Point b. Drag it or move it with the arrow keys." style="display: none"/>
+</svg>
+</div>
+</figure>
+<figure class="gibson" hidden>
+  <figcaption>
+    <span class="icon"><i class="devicon-lua-plain" title="lua"></i></span>
+    <span class="title">3-camera.lua</span>
+    <span class="status" aria-live="polite"></span>
+  </figcaption>
+  <div class="lines chroma"></div>
+</figure>
+<div class="image-subtitle">Drag a and b</div>
+</div>
+<link rel="stylesheet" href="/css/gibson.min.43350e81734b1fe7160d926fa013934876254bdb0125101a4b6548488f9b25aa.css">
+<script type="module" src="/js/gibson-loader.min.750b8ccd05f3bc188749f5427c4f3bab7c5f6c25da7a9db98ebec3d7beac731d.js"></script>
+
+
+<p>The left edge works the same in the other direction. There <code>d</code> is <code>-dx</code>, and <code>q</code> is <code>ax</code>, the way from the left edge to a. A line that runs parallel to an edge has a <code>d</code> of 0. If it&rsquo;s outside, <code>clip</code> returns a <code>t1</code> of -1 and <code>line</code> gives up.</p>
+<p>The position of the camera is <code>frame * SPEED</code>. cliamp doesn&rsquo;t increase the frame counter while the player is paused, so the flight stops together with the music. This is how <a href="https://github.com/konstantindenerz/article-cliamp-visualizer/blob/e12e02a/3-camera.lua">3-camera.lua</a> looks, with a grid on the ground and one tower:</p>
+<div class="gibson-block">
+<figure class="gibson gibson-live" data-module="/js/gibson-live.min.708b82829addcf0ad7c2c785be9968823a4e9bdc8f969471d04ced4f013d0520.js" data-file="3-camera.lua" data-knobs="EYE,SPEED" data-base="/gibson/">
+  <figcaption>
+    <span class="icon"><i class="devicon-lua-plain" title="lua"></i></span>
+    <span class="title">3-camera.lua</span>
+    <span class="status" aria-live="polite"></span>
+    <span class="switch" role="group" aria-label="View" hidden>
+      <button type="button" aria-pressed="true">Still</button>
+      <button type="button" class="live" aria-pressed="false">Live</button>
+    </span>
+  </figcaption>
+  <div class="stage" style="aspect-ratio: 1680 / 920">
+    <picture class="labs-variant-default">
+      <source srcset="http://localhost:4200/images/gibson/step-3.6c7caf326dd4c7ec9bb6aadbdaac4fd1d714a9c3b7ae76be15f47be22b7a64d7e4ce8b6e549e8b34f6a562f0057462625898b7f67bd2bebd90f2a7b84ecbe1ec.webp" type="image/webp">
+      <source srcset="http://localhost:4200/images/gibson/step-3.ebee5c6e3ffddd3805022be613560876c1cbd871644f7b29e695339f093c81faf6e978ea569a565ddb835087a9de6e17652ddce2b5492dbc8074d05af4d35946.jpg" type="image/jpeg">
+      <img src="http://localhost:4200/images/gibson/step-3.ebee5c6e3ffddd3805022be613560876c1cbd871644f7b29e695339f093c81faf6e978ea569a565ddb835087a9de6e17652ddce2b5492dbc8074d05af4d35946.jpg" alt="A grid on the ground and the outline of a single tower" loading="lazy">
+    </picture>
+    <picture class="labs-variant-synthwave">
+      <source srcset="http://localhost:4200/images/gibson/step-3-synthwave.fb5901b516c3d0691673e001c6061c645d04ef92b97d9bc85efd347dec6bbef341eceaa1c9a07fac2c2fc210489fa70072545322ca81b64a66b9d6d35a433564.webp" type="image/webp">
+      <source srcset="http://localhost:4200/images/gibson/step-3-synthwave.f0b53d49100832d76060402a01980e7383f61a405c4364367cc3a57b1dc00e92e434863423f85e306db5b1b0609ef2520cfe355f67f8a93193b789dd1ce3c5b9.jpg" type="image/jpeg">
+      <img src="http://localhost:4200/images/gibson/step-3-synthwave.f0b53d49100832d76060402a01980e7383f61a405c4364367cc3a57b1dc00e92e434863423f85e306db5b1b0609ef2520cfe355f67f8a93193b789dd1ce3c5b9.jpg" alt="A grid on the ground and the outline of a single tower" loading="lazy">
+    </picture>
+  </div>
+  <div class="lines chroma" hidden style="--lines: 2"></div>
+</figure>
+<div class="image-subtitle">A grid on the ground and the outline of a single tower</div>
+</div>
+<link rel="stylesheet" href="/css/gibson.min.43350e81734b1fe7160d926fa013934876254bdb0125101a4b6548488f9b25aa.css">
+<script type="module" src="/js/gibson-loader.min.750b8ccd05f3bc188749f5427c4f3bab7c5f6c25da7a9db98ebec3d7beac731d.js"></script>
+
+
+<h2 id="step-4-an-endless-city">Step 4: An Endless City</h2>
+<p>The city should never end, and I didn&rsquo;t want to create towers in advance or clean them up afterwards. That&rsquo;s why <code>render</code> visits only 56 lots, seven rows with eight lots each, beginning with the row the camera is in:</p>
+  
+<figure class="highlight">
+  <figcaption>
+    <span class="icon">
+      <i class="devicon-lua-plain" title="lua"></i>
+    </span>
+    <span class="title"><a href="https://github.com/konstantindenerz/article-cliamp-visualizer/blob/e12e02a/4-city.lua#L163-L175">4-city.lua:163</a></span>
+  </figcaption>
+  <pre
+    tabindex="0"
+    class="chroma"
+  ><code class="language-lua" data-lang="lua"><span class="line"><span class="ln">163</span><span class="cl"><span class="kr">function</span> <span class="nc">p</span><span class="p">:</span><span class="nf">render</span><span class="p">(</span><span class="n">_</span><span class="p">,</span> <span class="n">frame</span><span class="p">,</span> <span class="n">new_rows</span><span class="p">,</span> <span class="n">new_cols</span><span class="p">)</span>
+</span></span><span class="line"><span class="ln">164</span><span class="cl">  <span class="n">clear</span><span class="p">(</span><span class="n">new_rows</span><span class="p">,</span> <span class="n">new_cols</span><span class="p">)</span>
+</span></span><span class="line"><span class="ln">165</span><span class="cl">  <span class="n">ez</span> <span class="o">=</span> <span class="n">frame</span> <span class="o">*</span> <span class="n">SPEED</span>
+</span></span><span class="line"><span class="ln">166</span><span class="cl">  <span class="n">focal</span> <span class="o">=</span> <span class="n">max</span><span class="p">(</span><span class="mf">0.3</span> <span class="o">*</span> <span class="n">w</span><span class="p">,</span> <span class="n">min</span><span class="p">(</span><span class="mf">0.6</span> <span class="o">*</span> <span class="n">w</span><span class="p">,</span> <span class="mf">1.4</span> <span class="o">*</span> <span class="n">h</span><span class="p">))</span>
+</span></span><span class="line"><span class="ln">167</span><span class="cl">  <span class="n">ground</span><span class="p">()</span>
+</span></span><span class="line"><span class="ln">168</span><span class="cl">  <span class="kd">local</span> <span class="n">here</span> <span class="o">=</span> <span class="n">floor</span><span class="p">(</span><span class="n">ez</span> <span class="o">/</span> <span class="n">BLOCK</span><span class="p">)</span>
+</span></span><span class="line"><span class="ln">169</span><span class="cl">  <span class="kr">for</span> <span class="n">j</span> <span class="o">=</span> <span class="n">here</span><span class="p">,</span> <span class="n">here</span> <span class="o">+</span> <span class="mi">6</span> <span class="kr">do</span>
+</span></span><span class="line"><span class="ln">170</span><span class="cl">    <span class="kr">for</span> <span class="n">i</span> <span class="o">=</span> <span class="o">-</span><span class="mi">4</span><span class="p">,</span> <span class="mi">3</span> <span class="kr">do</span>
+</span></span><span class="line"><span class="ln">171</span><span class="cl">      <span class="n">tower</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">)</span>
+</span></span><span class="line"><span class="ln">172</span><span class="cl">    <span class="kr">end</span>
+</span></span><span class="line"><span class="ln">173</span><span class="cl">  <span class="kr">end</span>
+</span></span><span class="line"><span class="ln">174</span><span class="cl">  <span class="kr">return</span> <span class="n">encode</span><span class="p">()</span>
+</span></span><span class="line"><span class="ln">175</span><span class="cl"><span class="kr">end</span></span></span></code></pre>
+</figure>
+<p><code>clear</code> empties the canvas and keeps the new size. That&rsquo;s why the parameters are called <code>new_rows</code> and <code>new_cols</code>. <code>BLOCK</code> is the distance from one tower to the next. When the camera reaches the next row, <code>here</code> is increased by one. The row behind us isn&rsquo;t visited anymore, and the loop reaches one row farther. Each lot has an index across the street (<code>i</code>) and one along the street (<code>j</code>). Here are the lots from above:</p>
+<figure class="sketch small">
+<svg viewBox="0 0 460 306" role="img" aria-label="The lots from above. Eight lots lie across the street, with i from -4 to 3, and seven rows along it, with j from here to here + 6. The street runs between lot -1 and lot 0, and the camera is on it in row here. BLOCK is the distance between two towers. A few lots are empty.">
+<path class="guide" d="M240 24V270M325 268V286M359 268V286"/>
+<path class="line" d="M115 256h12v12h-12zM149 256h12v12h-12zM183 256h12v12h-12zM217 256h12v12h-12zM251 256h12v12h-12zM285 256h12v12h-12zM319 256h12v12h-12zM353 256h12v12h-12zM115 222h12v12h-12zM149 222h12v12h-12zM183 222h12v12h-12zM217 222h12v12h-12zM251 222h12v12h-12zM319 222h12v12h-12zM353 222h12v12h-12zM115 188h12v12h-12zM183 188h12v12h-12zM217 188h12v12h-12zM251 188h12v12h-12zM285 188h12v12h-12zM319 188h12v12h-12zM353 188h12v12h-12zM115 154h12v12h-12zM149 154h12v12h-12zM183 154h12v12h-12zM217 154h12v12h-12zM251 154h12v12h-12zM285 154h12v12h-12zM319 154h12v12h-12zM353 154h12v12h-12zM115 120h12v12h-12zM149 120h12v12h-12zM183 120h12v12h-12zM217 120h12v12h-12zM251 120h12v12h-12zM285 120h12v12h-12zM319 120h12v12h-12zM115 86h12v12h-12zM149 86h12v12h-12zM183 86h12v12h-12zM217 86h12v12h-12zM285 86h12v12h-12zM319 86h12v12h-12zM353 86h12v12h-12zM115 52h12v12h-12zM149 52h12v12h-12zM217 52h12v12h-12zM251 52h12v12h-12zM285 52h12v12h-12zM319 52h12v12h-12zM353 52h12v12h-12z"/>
+<path class="guide" d="M285 222h12v12h-12zM149 188h12v12h-12zM353 120h12v12h-12zM251 86h12v12h-12zM183 52h12v12h-12z"/>
+<circle cx="240" cy="258" r="3.5"/>
+<path class="line" d="M240 258V226M236 233l4 -7l4 7M325 282H359M325 278v8M359 278v8"/>
+<text x="240" y="16" text-anchor="middle">street</text>
+<text x="104" y="40" text-anchor="end">i =</text>
+<text x="121" y="40" text-anchor="middle">−4</text>
+<text x="155" y="40" text-anchor="middle">−3</text>
+<text x="189" y="40" text-anchor="middle">−2</text>
+<text x="223" y="40" text-anchor="middle">−1</text>
+<text x="257" y="40" text-anchor="middle">0</text>
+<text x="291" y="40" text-anchor="middle">1</text>
+<text x="325" y="40" text-anchor="middle">2</text>
+<text x="359" y="40" text-anchor="middle">3</text>
+<text x="104" y="62" text-anchor="end">j = here + 6</text>
+<text x="104" y="266" text-anchor="end">j = here</text>
+<text x="373" y="130">empty</text>
+<text x="240" y="286" text-anchor="middle">camera</text>
+<text x="342" y="300" text-anchor="middle">BLOCK</text>
+</svg>
+</figure>
+<p>I calculate everything else from a hash of <code>i</code> and <code>j</code>. You may know the <a href="https://thebookofshaders.com/10/">formula</a> from shaders. Its numbers are arbitrary. They only have to mix well:</p>
+  
+<figure class="highlight">
+  <figcaption>
+    <span class="icon">
+      <i class="devicon-lua-plain" title="lua"></i>
+    </span>
+    <span class="title"><a href="https://github.com/konstantindenerz/article-cliamp-visualizer/blob/e12e02a/4-city.lua#L127-L131">4-city.lua:127</a></span>
+  </figcaption>
+  <pre
+    tabindex="0"
+    class="chroma"
+  ><code class="language-lua" data-lang="lua"><span class="line"><span class="ln">127</span><span class="cl"><span class="c1">-- Stable pseudo-random number in [0, 1) for item i. slot selects the stream.</span>
+</span></span><span class="line"><span class="ln">128</span><span class="cl"><span class="kd">local</span> <span class="kr">function</span> <span class="nf">hash</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">slot</span><span class="p">)</span>
+</span></span><span class="line"><span class="ln">129</span><span class="cl">  <span class="kd">local</span> <span class="n">x</span> <span class="o">=</span> <span class="n">sin</span><span class="p">(</span><span class="n">i</span> <span class="o">*</span> <span class="mf">12.9898</span> <span class="o">+</span> <span class="n">slot</span> <span class="o">*</span> <span class="mf">78.233</span><span class="p">)</span> <span class="o">*</span> <span class="mf">43758.5453</span>
+</span></span><span class="line"><span class="ln">130</span><span class="cl">  <span class="kr">return</span> <span class="n">x</span> <span class="o">-</span> <span class="n">floor</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</span></span><span class="line"><span class="ln">131</span><span class="cl"><span class="kr">end</span></span></span></code></pre>
+</figure>
+<p>And this is how a lot becomes a tower:</p>
+  
+<figure class="highlight">
+  <figcaption>
+    <span class="icon">
+      <i class="devicon-lua-plain" title="lua"></i>
+    </span>
+    <span class="title"><a href="https://github.com/konstantindenerz/article-cliamp-visualizer/blob/e12e02a/4-city.lua#L147-L159">4-city.lua:147</a></span>
+  </figcaption>
+  <pre
+    tabindex="0"
+    class="chroma"
+  ><code class="language-lua" data-lang="lua"><span class="line"><span class="ln">147</span><span class="cl"><span class="c1">-- The tower of lot (i, j). Lots 0 and -1 are next to the street.</span>
+</span></span><span class="line"><span class="ln">148</span><span class="cl"><span class="kd">local</span> <span class="kr">function</span> <span class="nf">tower</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">)</span>
+</span></span><span class="line"><span class="ln">149</span><span class="cl">  <span class="kd">local</span> <span class="n">x</span><span class="p">,</span> <span class="n">z</span> <span class="o">=</span> <span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mf">0.5</span><span class="p">)</span> <span class="o">*</span> <span class="n">BLOCK</span><span class="p">,</span> <span class="n">j</span> <span class="o">*</span> <span class="n">BLOCK</span>
+</span></span><span class="line"><span class="ln">150</span><span class="cl">  <span class="kd">local</span> <span class="n">dist</span> <span class="o">=</span> <span class="n">z</span> <span class="o">-</span> <span class="n">ez</span>
+</span></span><span class="line"><span class="ln">151</span><span class="cl">  <span class="kr">if</span> <span class="n">dist</span> <span class="o">&lt;</span> <span class="o">-</span><span class="n">HALF</span> <span class="ow">or</span> <span class="n">dist</span> <span class="o">&gt;</span> <span class="n">VIEW</span> <span class="kr">then</span>
+</span></span><span class="line"><span class="ln">152</span><span class="cl">    <span class="kr">return</span>
+</span></span><span class="line"><span class="ln">153</span><span class="cl">  <span class="kr">end</span>
+</span></span><span class="line"><span class="ln">154</span><span class="cl">  <span class="kd">local</span> <span class="n">id</span> <span class="o">=</span> <span class="n">i</span> <span class="o">*</span> <span class="mf">127.1</span> <span class="o">+</span> <span class="n">j</span> <span class="o">*</span> <span class="mf">311.7</span>
+</span></span><span class="line"><span class="ln">155</span><span class="cl">  <span class="kr">if</span> <span class="n">hash</span><span class="p">(</span><span class="n">id</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">0.1</span> <span class="kr">then</span>
+</span></span><span class="line"><span class="ln">156</span><span class="cl">    <span class="kr">return</span> <span class="c1">-- an empty lot</span>
+</span></span><span class="line"><span class="ln">157</span><span class="cl">  <span class="kr">end</span>
+</span></span><span class="line"><span class="ln">158</span><span class="cl">  <span class="n">box</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">TALL</span> <span class="o">*</span> <span class="p">(</span><span class="mf">0.7</span> <span class="o">+</span> <span class="mf">0.9</span> <span class="o">*</span> <span class="n">hash</span><span class="p">(</span><span class="n">id</span><span class="p">,</span> <span class="mi">2</span><span class="p">)))</span>
+</span></span><span class="line"><span class="ln">159</span><span class="cl"><span class="kr">end</span></span></span></code></pre>
+</figure>
+<p><code>tower</code> skips a lot when the whole tower is behind us (<code>HALF</code> is half its width) or farther away than <code>VIEW</code>. <code>id</code> is one number for the lot, made from <code>i</code> and <code>j</code>. A lot always gets the same values, so a tower doesn&rsquo;t change while we fly past it, although it isn&rsquo;t stored anywhere. The first hash (slot 1) decides whether the lot is empty. The second one sets the height, between 0.7 and 1.6 times <code>TALL</code>, which is 2.5.</p>
+<p>The <a href="https://github.com/konstantindenerz/article-cliamp-visualizer/blob/e12e02a/3-camera.lua#L114-L123">ground</a> works in a similar way. The lines along the street are attached to the camera, and only the lines across the street have a fixed position in the world, which is enough to see the movement.</p>
+<p>A <a href="https://github.com/konstantindenerz/article-cliamp-visualizer/blob/e12e02a/4-city.lua#L134-L145">box</a> has twelve edges, and I draw seven of them: four for the front and three for the side that faces the street. With so few dots I couldn&rsquo;t tell the other five apart anyway. The result is <a href="https://github.com/konstantindenerz/article-cliamp-visualizer/blob/e12e02a/4-city.lua">4-city.lua</a>. If you watch the end of the street, you will notice that new towers suddenly pop up:</p>
+<div class="gibson-block">
+<figure class="gibson gibson-live" data-module="/js/gibson-live.min.708b82829addcf0ad7c2c785be9968823a4e9bdc8f969471d04ced4f013d0520.js" data-file="4-city.lua" data-knobs="TALL,VIEW,EMPTY" data-base="/gibson/">
+  <figcaption>
+    <span class="icon"><i class="devicon-lua-plain" title="lua"></i></span>
+    <span class="title">4-city.lua</span>
+    <span class="status" aria-live="polite"></span>
+    <span class="switch" role="group" aria-label="View" hidden>
+      <button type="button" aria-pressed="true">Clip</button>
+      <button type="button" class="live" aria-pressed="false">Live</button>
+    </span>
+  </figcaption>
+  <div class="stage" style="aspect-ratio: 1680 / 920">
+<video data-clip width="100%" controls playsinline preload="none" class="labs-variant-default" data-loop muted loop data-poster="http://localhost:4200/images/gibson/step-4.8b880e0cbcb3e0b7f6776c22f2ff0db2663171d8905275dc16f1f7699e5d05d7c171f65b5b5e8da5690ae0126fbb493ef3bc89e96d935e7cf51e6fbd1bb313f0.jpg" style="aspect-ratio: 1680 / 920" aria-label="The outlines of many towers along a street">
+  <source src="http://localhost:4200/videos/gibson/city.23e9b97ac68265bceae542ebb14988a1da7356dfc5d043b16081a582368f100b4bbac4e2a2be1edd98f6ecff1508b83a03fcde837c5fc54cc3ac1ac9aa4a3746.mp4" type="video/mp4">
+</video>
+<video data-clip width="100%" controls playsinline preload="none" class="labs-variant-synthwave" data-loop muted loop data-poster="http://localhost:4200/images/gibson/step-4-synthwave.3892f36be6bb3eb77bfd6dbdfce647229d32af332a8740a0a93635e9956c76b8c239865439cfdaeba23bc0435bf2e16c92758b7edd5f1a78f2f19a99107eefa1.jpg" style="aspect-ratio: 1680 / 920" aria-label="The outlines of many towers along a street">
+  <source src="http://localhost:4200/videos/gibson/city-synthwave.5bcfe004ddc73101dc2b140ad7248342e9a6105430192a256978bfd9a966aac0ee0a3dd62d2de3e3ed0d3353977f64f15a00f8e7cb3676763e56316b83f4f574.mp4" type="video/mp4">
+</video>
+
+  </div>
+  <div class="lines chroma" hidden style="--lines: 3"></div>
+</figure>
+<div class="image-subtitle">The outlines of many towers along a street</div>
+</div>
+<script type="module" src="/js/clip.min.2e4dada85530d87612b27c6a4c70b5a6f407491edf74a52e8a23ea0cb9e2d828.js"></script>
+
+<link rel="stylesheet" href="/css/gibson.min.43350e81734b1fe7160d926fa013934876254bdb0125101a4b6548488f9b25aa.css">
+<script type="module" src="/js/gibson-loader.min.750b8ccd05f3bc188749f5427c4f3bab7c5f6c25da7a9db98ebec3d7beac731d.js"></script>
+
+
+<h2 id="step-5-fog-and-glass">Step 5: Fog and Glass</h2>
+<p>To hide the towers that pop up at the end of the street, I added fog. It also makes it easier to see which tower is in front. A color is an <a href="https://en.wikipedia.org/wiki/ANSI_escape_code#24-bit">escape sequence</a> in the string that <code>render</code> returns. It starts with <code>\27</code>, the Escape character in decimal. There are four shades of the tower color, and <a href="https://github.com/konstantindenerz/article-cliamp-visualizer/blob/e12e02a/5-glass.lua#L228-L230">the farther away</a> a tower is, the closer its shade is to the background of the terminal:</p>
+  
+<figure class="highlight">
+  <figcaption>
+    <span class="icon">
+      <i class="devicon-lua-plain" title="lua"></i>
+    </span>
+    <span class="title"><a href="https://github.com/konstantindenerz/article-cliamp-visualizer/blob/e12e02a/5-glass.lua#L17-L25">5-glass.lua:17</a></span>
+  </figcaption>
+  <pre
+    tabindex="0"
+    class="chroma"
+  ><code class="language-lua" data-lang="lua"><span class="line"><span class="ln">17</span><span class="cl"><span class="c1">-- Escape sequence for a color, mixed from the background. kind is 38 for the</span>
+</span></span><span class="line"><span class="ln">18</span><span class="cl"><span class="c1">-- foreground and 48 for the background of a cell.</span>
+</span></span><span class="line"><span class="ln">19</span><span class="cl"><span class="kd">local</span> <span class="kr">function</span> <span class="nf">shade</span><span class="p">(</span><span class="n">kind</span><span class="p">,</span> <span class="n">color</span><span class="p">,</span> <span class="n">share</span><span class="p">)</span>
+</span></span><span class="line"><span class="ln">20</span><span class="cl">  <span class="kd">local</span> <span class="n">c</span> <span class="o">=</span> <span class="p">{}</span>
+</span></span><span class="line"><span class="ln">21</span><span class="cl">  <span class="kr">for</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">3</span> <span class="kr">do</span>
+</span></span><span class="line"><span class="ln">22</span><span class="cl">    <span class="n">c</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">floor</span><span class="p">(</span><span class="n">BACK</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">+</span> <span class="p">(</span><span class="n">color</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">-</span> <span class="n">BACK</span><span class="p">[</span><span class="n">i</span><span class="p">])</span> <span class="o">*</span> <span class="n">share</span> <span class="o">+</span> <span class="mf">0.5</span><span class="p">)</span>
+</span></span><span class="line"><span class="ln">23</span><span class="cl">  <span class="kr">end</span>
+</span></span><span class="line"><span class="ln">24</span><span class="cl">  <span class="kr">return</span> <span class="n">string.format</span><span class="p">(</span><span class="s2">&#34;</span><span class="se">\27</span><span class="s2">[%d;2;%d;%d;%dm&#34;</span><span class="p">,</span> <span class="n">kind</span><span class="p">,</span> <span class="n">c</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">c</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">c</span><span class="p">[</span><span class="mi">3</span><span class="p">])</span>
+</span></span><span class="line"><span class="ln">25</span><span class="cl"><span class="kr">end</span></span></span></code></pre>
+</figure>
+<p>The farthest shade still has 22% of the tower color, so a new tower appears faintly instead of out of nowhere. If several towers share a cell, the nearest shade wins. All shades are mixed from <code>BACK</code>, so set it to the background of your terminal: <code>#0f1320</code> becomes <code>{ 15, 19, 32 }</code>. Otherwise the fog fades into the wrong color. Ghostty shows its color with <code>ghostty +show-config | grep '^background ='</code>. If that prints nothing, you have the default, <code>#282c34</code>. Other terminals have it in their theme or settings.</p>
+<p>For the glass I use the only thing that is left, the background color of the cells. Every wall adds a value to the <code>haze</code> of the cells it covers. The walls are upright and the camera is level, so their sides stay vertical on the screen. Every column of a wall has exactly one top and one bottom, and I can fill it column by column. <code>a</code> and <code>b</code> are the two ends of the wall on the screen, each with an x, a top and a foot:</p>
+<figure class="sketch small">
+<svg viewBox="0 0 460 262" role="img" aria-label="A wall on the cells of the panel. Its left end a and its right end b each have a top and a foot, and the right end is shorter. One column is marked, with its top and foot between those of a and b. The cells with their center inside the wall are tinted.">
+<path class="tint" d="M126 30h26v44h-26zM126 74h26v44h-26zM126 118h26v44h-26zM126 162h26v44h-26zM152 30h26v44h-26zM152 74h26v44h-26zM152 118h26v44h-26zM152 162h26v44h-26zM178 74h26v44h-26zM178 118h26v44h-26zM178 162h26v44h-26zM204 74h26v44h-26zM204 118h26v44h-26zM230 74h26v44h-26zM230 118h26v44h-26zM256 74h26v44h-26zM256 118h26v44h-26zM282 74h26v44h-26zM282 118h26v44h-26zM308 74h26v44h-26zM308 118h26v44h-26z"/>
+<path class="grid" d="M100 30V206M126 30V206M152 30V206M178 30V206M204 30V206M230 30V206M256 30V206M282 30V206M308 30V206M334 30V206M360 30V206M100 30H360M100 74H360M100 118H360M100 162H360M100 206H360"/>
+<path class="dots" d="M113 52h0M113 96h0M113 140h0M113 184h0M139 52h0M139 96h0M139 140h0M139 184h0M165 52h0M165 96h0M165 140h0M165 184h0M191 52h0M191 96h0M191 140h0M191 184h0M217 52h0M217 96h0M217 140h0M217 184h0M243 52h0M243 96h0M243 140h0M243 184h0M269 52h0M269 96h0M269 140h0M269 184h0M295 52h0M295 96h0M295 140h0M295 184h0M321 52h0M321 96h0M321 140h0M321 184h0M347 52h0M347 96h0M347 140h0M347 184h0"/>
+<path class="guide" d="M118 204V258M243 173.3V234M338 150V258"/>
+<path class="line" d="M118 36L338 92V150L118 204z"/>
+<path class="keep" d="M243 67.8V173.3"/>
+<circle class="cut" cx="243" cy="67.8" r="4.5"/><circle class="cut" cx="243" cy="173.3" r="4.5"/>
+<path class="line" d="M118 230H243M118 226v8M243 226v8M118 254H338M118 250v8M338 250v8"/>
+<text x="110" y="124" text-anchor="end">a</text>
+<text x="346" y="126">b</text>
+<text class="halo" x="251" y="59.8">top</text>
+<text class="halo" x="251" y="190.3">foot</text>
+<text x="180.5" y="224" text-anchor="middle">col · 2 + 1 − ax</text>
+<text x="228" y="248" text-anchor="middle">bx − ax</text>
+</svg>
+</figure>
+  
+<figure class="highlight">
+  <figcaption>
+    <span class="icon">
+      <i class="devicon-lua-plain" title="lua"></i>
+    </span>
+    <span class="title"><a href="https://github.com/konstantindenerz/article-cliamp-visualizer/blob/e12e02a/5-glass.lua#L166-L173">5-glass.lua:166</a></span>
+  </figcaption>
+  <pre
+    tabindex="0"
+    class="chroma"
+  ><code class="language-lua" data-lang="lua"><span class="line"><span class="ln">166</span><span class="cl">  <span class="kr">for</span> <span class="n">col</span> <span class="o">=</span> <span class="n">max</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">floor</span><span class="p">(</span><span class="n">ax</span> <span class="o">/</span> <span class="mi">2</span> <span class="o">+</span> <span class="mf">0.5</span><span class="p">)),</span> <span class="n">min</span><span class="p">(</span><span class="n">cols</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="n">floor</span><span class="p">(</span><span class="n">bx</span> <span class="o">/</span> <span class="mi">2</span> <span class="o">-</span> <span class="mf">0.5</span><span class="p">))</span> <span class="kr">do</span>
+</span></span><span class="line"><span class="ln">167</span><span class="cl">    <span class="kd">local</span> <span class="n">t</span> <span class="o">=</span> <span class="p">(</span><span class="n">col</span> <span class="o">*</span> <span class="mi">2</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">ax</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">bx</span> <span class="o">-</span> <span class="n">ax</span><span class="p">)</span>
+</span></span><span class="line"><span class="ln">168</span><span class="cl">    <span class="kd">local</span> <span class="n">top</span><span class="p">,</span> <span class="n">foot</span> <span class="o">=</span> <span class="n">atop</span> <span class="o">+</span> <span class="p">(</span><span class="n">btop</span> <span class="o">-</span> <span class="n">atop</span><span class="p">)</span> <span class="o">*</span> <span class="n">t</span><span class="p">,</span> <span class="n">afoot</span> <span class="o">+</span> <span class="p">(</span><span class="n">bfoot</span> <span class="o">-</span> <span class="n">afoot</span><span class="p">)</span> <span class="o">*</span> <span class="n">t</span>
+</span></span><span class="line"><span class="ln">169</span><span class="cl">    <span class="kr">for</span> <span class="n">row</span> <span class="o">=</span> <span class="n">max</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">floor</span><span class="p">(</span><span class="n">top</span> <span class="o">/</span> <span class="mi">4</span> <span class="o">+</span> <span class="mf">0.5</span><span class="p">)),</span> <span class="n">min</span><span class="p">(</span><span class="n">rows</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="n">floor</span><span class="p">(</span><span class="n">foot</span> <span class="o">/</span> <span class="mi">4</span> <span class="o">-</span> <span class="mf">0.5</span><span class="p">))</span> <span class="kr">do</span>
+</span></span><span class="line"><span class="ln">170</span><span class="cl">      <span class="kd">local</span> <span class="n">c</span> <span class="o">=</span> <span class="n">row</span> <span class="o">*</span> <span class="n">cols</span> <span class="o">+</span> <span class="n">col</span> <span class="o">+</span> <span class="mi">1</span>
+</span></span><span class="line"><span class="ln">171</span><span class="cl">      <span class="n">haze</span><span class="p">[</span><span class="n">c</span><span class="p">]</span> <span class="o">=</span> <span class="n">haze</span><span class="p">[</span><span class="n">c</span><span class="p">]</span> <span class="o">+</span> <span class="n">amount</span>
+</span></span><span class="line"><span class="ln">172</span><span class="cl">    <span class="kr">end</span>
+</span></span><span class="line"><span class="ln">173</span><span class="cl">  <span class="kr">end</span></span></span></code></pre>
+</figure>
+<p><code>col * 2 + 1</code> is the center of a column in dots. A cell gets the tint if its center is inside the wall. That&rsquo;s what the 0.5 is for. A sum per cell is all I have to store, and since every pane has the same tint, I don&rsquo;t have to sort anything by depth. Towers don&rsquo;t have to hide each other either, because they are transparent.</p>
+<p>In the end the sum is capped at 1 and becomes one of 16 shades of <code>PANE</code>, the color of the glass. A cell without glass keeps the default background of the terminal:</p>
+  
+<figure class="highlight">
+  <figcaption>
+    <span class="icon">
+      <i class="devicon-lua-plain" title="lua"></i>
+    </span>
+    <span class="title"><a href="https://github.com/konstantindenerz/article-cliamp-visualizer/blob/e12e02a/5-glass.lua#L35-L40">5-glass.lua:35</a></span>
+  </figcaption>
+  <pre
+    tabindex="0"
+    class="chroma"
+  ><code class="language-lua" data-lang="lua"><span class="line"><span class="ln">35</span><span class="cl"><span class="c1">-- The glass, from none to dense.</span>
+</span></span><span class="line"><span class="ln">36</span><span class="cl"><span class="kd">local</span> <span class="n">LEVELS</span> <span class="o">=</span> <span class="mi">16</span>
+</span></span><span class="line"><span class="ln">37</span><span class="cl"><span class="kd">local</span> <span class="n">GLASS</span> <span class="o">=</span> <span class="p">{</span> <span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&#34;</span><span class="se">\27</span><span class="s2">[49m&#34;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="ln">38</span><span class="cl"><span class="kr">for</span> <span class="n">level</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="n">LEVELS</span> <span class="kr">do</span>
+</span></span><span class="line"><span class="ln">39</span><span class="cl">  <span class="n">GLASS</span><span class="p">[</span><span class="n">level</span><span class="p">]</span> <span class="o">=</span> <span class="n">shade</span><span class="p">(</span><span class="mi">48</span><span class="p">,</span> <span class="n">PANE</span><span class="p">,</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">level</span> <span class="o">/</span> <span class="n">LEVELS</span><span class="p">)</span>
+</span></span><span class="line"><span class="ln">40</span><span class="cl"><span class="kr">end</span></span></span></code></pre>
+</figure>
+<p><code>encode</code> writes an escape sequence only if the color changes between two cells. The eight dots of a cell share one color, so if a bright tower and the grid on the ground share a cell, the dots of the grid become bright as well. This is <a href="https://github.com/konstantindenerz/article-cliamp-visualizer/blob/e12e02a/5-glass.lua">5-glass.lua</a>:</p>
+<div class="gibson-block">
+<figure class="gibson gibson-live" data-module="/js/gibson-live.min.708b82829addcf0ad7c2c785be9968823a4e9bdc8f969471d04ced4f013d0520.js" data-file="5-glass.lua" data-knobs="LEVELS,VIEW" data-base="/gibson/">
+  <figcaption>
+    <span class="icon"><i class="devicon-lua-plain" title="lua"></i></span>
+    <span class="title">5-glass.lua</span>
+    <span class="status" aria-live="polite"></span>
+    <span class="switch" role="group" aria-label="View" hidden>
+      <button type="button" aria-pressed="true">Still</button>
+      <button type="button" class="live" aria-pressed="false">Live</button>
+    </span>
+  </figcaption>
+  <div class="stage" style="aspect-ratio: 1680 / 920">
+    <picture class="labs-variant-default">
+      <source srcset="http://localhost:4200/images/gibson/step-5.cecdeae6b049d9b915d327b280fa6c6ae2371b676dca743f7fbd53195bdcfc9301e043db22f71be5ae805db8b9431256a24d77a3323f043f20cf6b4d9a9329c4.webp" type="image/webp">
+      <source srcset="http://localhost:4200/images/gibson/step-5.9796bed39a32fe5ca1feced4d696752e8d09c35d57e08a5ec1e823d3826e6bc7035d4b9b4b66c8fc57fa142824f3533bc6892ff03e4ac3712edea5063a9d634b.jpg" type="image/jpeg">
+      <img src="http://localhost:4200/images/gibson/step-5.9796bed39a32fe5ca1feced4d696752e8d09c35d57e08a5ec1e823d3826e6bc7035d4b9b4b66c8fc57fa142824f3533bc6892ff03e4ac3712edea5063a9d634b.jpg" alt="Glass towers with bright edges" loading="lazy">
+    </picture>
+    <picture class="labs-variant-synthwave">
+      <source srcset="http://localhost:4200/images/gibson/step-5-synthwave.1afbb708eca02c9fa2d42684bc6cd7c89c54ade86c682b28cb9212d69dc5b2f68a571f73b84e455e4dde83b261c0d2fc3eb11b0a0383f9b224299bd3ad8b5b6f.webp" type="image/webp">
+      <source srcset="http://localhost:4200/images/gibson/step-5-synthwave.900cb4c0e3386bb1a6f4d01e5443c42d159812381af7ca8be1822c5689aa0651c7aa522f9373d2592fb75fe87f54eb1efb72d9e4418b5b5dc9b5acff94d5796f.jpg" type="image/jpeg">
+      <img src="http://localhost:4200/images/gibson/step-5-synthwave.900cb4c0e3386bb1a6f4d01e5443c42d159812381af7ca8be1822c5689aa0651c7aa522f9373d2592fb75fe87f54eb1efb72d9e4418b5b5dc9b5acff94d5796f.jpg" alt="Glass towers with bright edges" loading="lazy">
+    </picture>
+  </div>
+  <div class="lines chroma" hidden style="--lines: 2"></div>
+</figure>
+<div class="image-subtitle">Glass towers with bright edges</div>
+</div>
+<link rel="stylesheet" href="/css/gibson.min.43350e81734b1fe7160d926fa013934876254bdb0125101a4b6548488f9b25aa.css">
+<script type="module" src="/js/gibson-loader.min.750b8ccd05f3bc188749f5427c4f3bab7c5f6c25da7a9db98ebec3d7beac731d.js"></script>
+
+
+<p>The glass has only the resolution of the cells. That&rsquo;s why it doesn&rsquo;t match the edges everywhere.</p>
+<h2 id="step-6-listen-to-the-kick">Step 6: Listen to the Kick</h2>
+<p>The level of the low bands is not enough to detect a kick (the bass drum), because a bass line can keep it high the whole time. So I compare the three lowest bands (20 to 400 Hz) with the previous frame and sum up only the increase. This is a <a href="https://en.wikipedia.org/wiki/Spectral_flux">spectral flux</a>, limited to the low bands:</p>
+  
+<figure class="highlight">
+  <figcaption>
+    <span class="icon">
+      <i class="devicon-lua-plain" title="lua"></i>
+    </span>
+    <span class="title"><a href="https://github.com/konstantindenerz/article-cliamp-visualizer/blob/e12e02a/6-beat.lua#L187-L205">6-beat.lua:187</a></span>
+  </figcaption>
+  <pre
+    tabindex="0"
+    class="chroma"
+  ><code class="language-lua" data-lang="lua"><span class="line"><span class="ln">187</span><span class="cl"><span class="c1">-- A kick is a sudden rise of the three lowest bands.</span>
+</span></span><span class="line"><span class="ln">188</span><span class="cl"><span class="kd">local</span> <span class="kr">function</span> <span class="nf">listen</span><span class="p">(</span><span class="n">bands</span><span class="p">,</span> <span class="n">frame</span><span class="p">)</span>
+</span></span><span class="line"><span class="ln">189</span><span class="cl">  <span class="kr">if</span> <span class="n">frame</span> <span class="o">==</span> <span class="n">heard</span> <span class="kr">then</span>
+</span></span><span class="line"><span class="ln">190</span><span class="cl">    <span class="kr">return</span>
+</span></span><span class="line"><span class="ln">191</span><span class="cl">  <span class="kr">end</span>
+</span></span><span class="line"><span class="ln">192</span><span class="cl">  <span class="n">heard</span> <span class="o">=</span> <span class="n">frame</span>
+</span></span><span class="line"><span class="ln">193</span><span class="cl">  <span class="kd">local</span> <span class="n">rise</span> <span class="o">=</span> <span class="mi">0</span>
+</span></span><span class="line"><span class="ln">194</span><span class="cl">  <span class="kr">for</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">10</span> <span class="kr">do</span>
+</span></span><span class="line"><span class="ln">195</span><span class="cl">    <span class="kr">if</span> <span class="n">i</span> <span class="o">&lt;=</span> <span class="mi">3</span> <span class="ow">and</span> <span class="n">level</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="kr">then</span>
+</span></span><span class="line"><span class="ln">196</span><span class="cl">      <span class="n">rise</span> <span class="o">=</span> <span class="n">rise</span> <span class="o">+</span> <span class="n">max</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">bands</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">-</span> <span class="n">level</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+</span></span><span class="line"><span class="ln">197</span><span class="cl">    <span class="kr">end</span>
+</span></span><span class="line"><span class="ln">198</span><span class="cl">    <span class="n">level</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">bands</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+</span></span><span class="line"><span class="ln">199</span><span class="cl">  <span class="kr">end</span>
+</span></span><span class="line"><span class="ln">200</span><span class="cl">  <span class="n">thump</span> <span class="o">=</span> <span class="n">thump</span> <span class="o">*</span> <span class="mf">0.67</span>
+</span></span><span class="line"><span class="ln">201</span><span class="cl">  <span class="n">since</span> <span class="o">=</span> <span class="n">since</span> <span class="o">+</span> <span class="mi">1</span>
+</span></span><span class="line"><span class="ln">202</span><span class="cl">  <span class="kr">if</span> <span class="n">rise</span> <span class="o">&gt;</span> <span class="n">RISE</span> <span class="ow">and</span> <span class="n">since</span> <span class="o">&gt;=</span> <span class="n">GAP</span> <span class="kr">then</span>
+</span></span><span class="line"><span class="ln">203</span><span class="cl">    <span class="n">thump</span><span class="p">,</span> <span class="n">since</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span>
+</span></span><span class="line"><span class="ln">204</span><span class="cl">  <span class="kr">end</span>
+</span></span><span class="line"><span class="ln">205</span><span class="cl"><span class="kr">end</span></span></span></code></pre>
+</figure>
+<p>The check at the top is there because cliamp also calls <code>render</code> after a key press, with the same <code>frame</code> as before. Without the check <code>thump</code> would fade with every key you press.</p>
+<p><code>RISE</code> is 0.08. cliamp <a href="https://github.com/bjarneo/cliamp/blob/v2.4.1/ui/vis_analyze.go#L237">maps 50 dB</a> to the values from 0 to 1, so this is a rise of 4 dB, summed over the three bands. A quiet track needs the same rise as a loud one. Because of the smoothing a kick can rise for several frames, so the detection pauses for <code>GAP</code> frames after each hit.</p>
+<p>Here is the detection on four seconds of a generated house track. Drag <code>RISE</code> and <code>GAP</code> and watch the threshold and the pause:</p>
+<div class="gibson-block">
+<figure class="gibson gibson-kicks" style="--lines: 2" data-module="/js/gibson-kicks.min.7a43bd7cfc0e65b220f7d52a9f93228d465683d03205b8458217146c5e461439.js" data-lines="gap,rise" data-base="/gibson/"></figure>
+</div>
+<link rel="stylesheet" href="/css/gibson.min.43350e81734b1fe7160d926fa013934876254bdb0125101a4b6548488f9b25aa.css">
+<script type="module" src="/js/gibson-loader.min.750b8ccd05f3bc188749f5427c4f3bab7c5f6c25da7a9db98ebec3d7beac731d.js"></script>
+
+
+<p><code>GAP</code> counts frames, like <code>SPEED</code> and the fading of <code>thump</code>. At 20 frames per second it is 250 ms.</p>
+<p><code>thump</code> is 1 on a kick and loses a third with every frame. I use it to make the towers a bit taller and the glass denser, to light up the nearest edges and to zoom in by 6%. Each tower also follows one of the ten bands, picked by a third hash. That&rsquo;s why <code>listen</code> keeps all ten in <code>level</code>:</p>
+  
+<figure class="highlight">
+  <figcaption>
+    <span class="icon">
+      <i class="devicon-lua-plain" title="lua"></i>
+    </span>
+    <span class="title"><a href="https://github.com/konstantindenerz/article-cliamp-visualizer/blob/e12e02a/6-beat.lua#L260-L261">6-beat.lua:260</a></span>
+  </figcaption>
+  <pre
+    tabindex="0"
+    class="chroma"
+  ><code class="language-lua" data-lang="lua"><span class="line"><span class="ln">260</span><span class="cl">  <span class="kd">local</span> <span class="n">band</span> <span class="o">=</span> <span class="n">level</span><span class="p">[</span><span class="mi">1</span> <span class="o">+</span> <span class="n">floor</span><span class="p">(</span><span class="n">hash</span><span class="p">(</span><span class="n">id</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span> <span class="o">*</span> <span class="mi">10</span><span class="p">)]</span>
+</span></span><span class="line"><span class="ln">261</span><span class="cl">  <span class="kd">local</span> <span class="n">tall</span> <span class="o">=</span> <span class="n">TALL</span> <span class="o">*</span> <span class="p">(</span><span class="mf">0.7</span> <span class="o">+</span> <span class="mf">0.9</span> <span class="o">*</span> <span class="n">hash</span><span class="p">(</span><span class="n">id</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="mf">0.25</span> <span class="o">*</span> <span class="n">band</span> <span class="o">+</span> <span class="mf">0.1</span> <span class="o">*</span> <span class="n">thump</span><span class="p">)</span></span></span></code></pre>
+</figure>
+<div class="gibson-block">
+<figure class="gibson gibson-live" data-module="/js/gibson-live.min.708b82829addcf0ad7c2c785be9968823a4e9bdc8f969471d04ced4f013d0520.js" data-file="6-beat.lua" data-knobs="RISE,GAP,SPEED" data-base="/gibson/">
+  <figcaption>
+    <span class="icon"><i class="devicon-lua-plain" title="lua"></i></span>
+    <span class="title">6-beat.lua</span>
+    <span class="status" aria-live="polite"></span>
+    <span class="switch" role="group" aria-label="View" hidden>
+      <button type="button" aria-pressed="true">Clip</button>
+      <button type="button" class="live" aria-pressed="false">Live</button>
+    </span>
+  </figcaption>
+  <div class="stage" style="aspect-ratio: 1680 / 920">
+<video data-clip width="100%" controls playsinline preload="none" class="labs-variant-default" data-poster="http://localhost:4200/images/gibson/step-6.9b047268d185726d244761700535860b9e86a897dcdd61c4e5f9624ad6f59198ee472372587a02afec067d76a8169365b69d96902bbab8a3d542aa47107a4ae6.jpg" style="aspect-ratio: 1680 / 920" aria-label="The finished Mini Gibson, with sound">
+  <source src="http://localhost:4200/videos/gibson/beat.7cec1899ff9163a9c0a125e6023fedd4a2d52bdf05bf36be815d0a43bc3a0d18cbfc7416b6f1cf6156e91b8b12ccc10d1e57155ce967eafb3be52a87eea12817.mp4" type="video/mp4">
+</video>
+<video data-clip width="100%" controls playsinline preload="none" class="labs-variant-synthwave" data-poster="http://localhost:4200/images/gibson/step-6-synthwave.4860904528c682b9921cd275c451fe4f5c205e5afa8c06a054af98e94e38916e498ba3574755795a82e140145f37a43676caea3bb6577b0547a7e859867b7f50.jpg" style="aspect-ratio: 1680 / 920" aria-label="The finished Mini Gibson, with sound">
+  <source src="http://localhost:4200/videos/gibson/beat-synthwave.2d803b486f864104a88666b4221f331eebc101fb00b63a5c1b2d924f1f78c6cf4ea47a74389c00472d687974b9489d5425a6d6ce49c8a76a47ac8c17de3a4bb9.mp4" type="video/mp4">
+</video>
+
+  </div>
+  <div class="lines chroma" hidden style="--lines: 3"></div>
+</figure>
+<div class="image-subtitle">The finished Mini Gibson, with sound</div>
+</div>
+<script type="module" src="/js/clip.min.2e4dada85530d87612b27c6a4c70b5a6f407491edf74a52e8a23ea0cb9e2d828.js"></script>
+
+<link rel="stylesheet" href="/css/gibson.min.43350e81734b1fe7160d926fa013934876254bdb0125101a4b6548488f9b25aa.css">
+<script type="module" src="/js/gibson-loader.min.750b8ccd05f3bc188749f5427c4f3bab7c5f6c25da7a9db98ebec3d7beac731d.js"></script>
+
+
+<p>That&rsquo;s the complete plugin (<a href="https://github.com/konstantindenerz/article-cliamp-visualizer/blob/e12e02a/6-beat.lua">6-beat.lua</a>). On my Mac (M4 Max) a frame with 140 × 40 cells takes about 6 ms in gopher-lua. If a frame takes longer than 50 ms, cliamp shows the previous one again.</p>
+<p>If the flashes don&rsquo;t match the kicks, check <code>cliamp --version</code>. Up to v2.4.1 cliamp hands the audio to a plugin in blocks, on my Mac 125 to 250 ms before I hear it. The analysis never sees some of the kicks, and the others flash early. This is <a href="https://github.com/bjarneo/cliamp/pull/738">fixed on main</a>, see the build in step 1. There cliamp passes the sound that plays, and a flash follows its kick after about 40 ms. Hack the Gibson closes this gap by predicting the beat.</p>
+<h2 id="what-the-real-one-does">What the Real One Does</h2>
+<p>Hack the Gibson has 1,728 lines, including the themes and options. If you want to read the code, I would start here:</p>
+<ul>
+<li><a href="https://github.com/konstantindenerz/cliamp-plugin-hack-the-gibson/blob/c049ac1/hack-the-gibson.lua#L727"><code>estimate_tempo</code></a> reads the tempo from the last six seconds with an <a href="https://en.wikipedia.org/wiki/Autocorrelation">autocorrelation</a>.</li>
+<li><a href="https://github.com/konstantindenerz/cliamp-plugin-hack-the-gibson/blob/c049ac1/hack-the-gibson.lua#L841"><code>predict_beat</code></a> doesn&rsquo;t wait for a kick. It knows when the next beat is due and fires 50 ms early. The city pulses on the predicted beat, even if no kick was found, and the camera flies one block per two beats.</li>
+<li><a href="https://github.com/konstantindenerz/cliamp-plugin-hack-the-gibson/blob/c049ac1/hack-the-gibson.lua#L858"><code>detect_hits</code></a> also detects snares and hi-hats. Drops have their own detection and lift the camera above the roofs.</li>
+<li><a href="https://github.com/konstantindenerz/cliamp-plugin-hack-the-gibson/blob/c049ac1/hack-the-gibson.lua#L493"><code>camera</code></a> turns at crossings and banks into the curve, so here you will find the rotations I left out. The route is calculated with a hash as well.</li>
+<li><a href="https://github.com/konstantindenerz/cliamp-plugin-hack-the-gibson/blob/c049ac1/hack-the-gibson.lua#L1244"><code>fill</code></a> stores only where the glass begins and ends in a row, and <code>encode</code> adds it up later. A wide pane doesn&rsquo;t cost more than a narrow one.</li>
+<li>The simulation runs in <a href="https://github.com/konstantindenerz/cliamp-plugin-hack-the-gibson/blob/c049ac1/hack-the-gibson.lua#L20-L21">fixed steps of 25 ms</a>, no matter how often cliamp calls <code>render</code>. Most of its durations are in seconds, the small version counts frames.</li>
+<li>If two frames in a row are too slow, the plugin draws <a href="https://github.com/konstantindenerz/cliamp-plugin-hack-the-gibson/blob/c049ac1/hack-the-gibson.lua#L1624">less of the distance</a>.</li>
+<li>The <a href="https://github.com/konstantindenerz/cliamp-plugin-hack-the-gibson/tree/c049ac1/test">tests</a> run the plugin in gopher-lua with a fake of the cliamp API.</li>
+</ul>
+<h2 id="your-turn">Your Turn</h2>
+<p>If you want to fly through something else, you only have to change <code>tower</code> and <code>box</code>. Wormhole and Hack the Gibson are listed in the <a href="https://github.com/bjarneo/cliamp/blob/main/docs/community-plugins.md">community plugins</a> of cliamp, and you can add your own visualizer there. And if you read the source of Hack the Gibson, take a look at the end of the file. Hack the planet!</p>
+
+<div class="back-container">
+    <span>
+        <button class="back labs-ripple back-button">back</button>
+    </span>
+</div>
+
+        </main><div class="social">
+  <div class="labs-ripple labs-ripple-center">
+    <a
+      href="https://x.com/kdenerz"
+      target="_blank"
+      rel="noopener"
+      aria-label="Visit my X profile"
+    >
+      <svg
+        width="461"
+        height="416"
+        viewBox="0 0 461 416"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M363.2 0H433.8L279.6 176.2L461 416H319L207.7 270.6L80.5 416H9.80005L174.7 227.5L0.800049 0H146.4L246.9 132.9L363.2 0ZM338.4 373.8H377.5L125.1 40H83.1001L338.4 373.8Z"
+        />
+      </svg>
+    </a>
+  </div>
+  <div class="labs-ripple labs-ripple-center">
+    <a
+      href="https://github.com/konstantindenerz"
+      target="_blank"
+      rel="noopener"
+      aria-label="Visit my GitHub profile"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+        
+        <path
+          d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5l0 52C323 491.5 335.5 500 350.5 494 441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5l0-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21z"
+        />
+      </svg>
+    </a>
+  </div>
+  <div class="labs-ripple labs-ripple-center">
+    <a
+      href="https://codepen.io/konstantindenerz"
+      target="_blank"
+      rel="noopener"
+      aria-label="Visit my CodePen profile"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="20"
+        height="20"
+        viewBox="0 0 20 20"
+      >
+        <path
+          d="M19.621-11.262,10.48-17.355a.868.868,0,0,0-.96,0L.379-11.262A.874.874,0,0,0,0-10.547v6.094a.874.874,0,0,0,.379.714L9.52,2.355a.868.868,0,0,0,.96,0l9.141-6.095A.874.874,0,0,0,20-4.454v-6.094a.874.874,0,0,0-.38-.714Zm-8.761-3.772,6.73,4.487-3,2.009-3.728-2.489Zm-1.719,0v4.007L5.413-8.538l-3-2.009ZM1.719-8.94,3.873-7.5,1.719-6.061V-8.94ZM9.141.033,2.411-4.454l3-2.009L9.141-3.974ZM10-5.469,6.964-7.5,10-9.532,13.036-7.5Zm.859,5.5V-3.974l3.728-2.489,3,2.009Zm7.422-6.094L16.127-7.5l2.154-1.44v2.879Z"
+          transform="translate(0 17.5)"
+        />
+      </svg>
+    </a>
+  </div>
+  <div class="labs-ripple labs-ripple-center">
+    <a
+      href="https://www.linkedin.com/in/konstantindenerz"
+      target="_blank"
+      rel="noopener"
+      aria-label="Visit my LinkedIn profile"
+    >
+      <svg
+        width="11"
+        height="11"
+        viewBox="0 0 11 11"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M9.75 0.25C10.1484 0.25 10.5 0.601562 10.5 1.02344V10C10.5 10.4219 10.1484 10.75 9.75 10.75H0.726562C0.328125 10.75 0 10.4219 0 10V1.02344C0 0.601562 0.328125 0.25 0.726562 0.25H9.75ZM3.16406 9.25V4.25781H1.61719V9.25H3.16406ZM2.39062 3.55469C2.88281 3.55469 3.28125 3.15625 3.28125 2.66406C3.28125 2.17188 2.88281 1.75 2.39062 1.75C1.875 1.75 1.47656 2.17188 1.47656 2.66406C1.47656 3.15625 1.875 3.55469 2.39062 3.55469ZM9 9.25V6.50781C9 5.17188 8.69531 4.11719 7.125 4.11719C6.375 4.11719 5.85938 4.53906 5.64844 4.9375H5.625V4.25781H4.14844V9.25H5.69531V6.78906C5.69531 6.13281 5.8125 5.5 6.63281 5.5C7.42969 5.5 7.42969 6.25 7.42969 6.8125V9.25H9Z"
+        />
+      </svg>
+    </a>
+  </div>
+  <div class="labs-ripple labs-ripple-center">
+    <a
+      href="https://www.youtube.com/@konstantindenerz"
+      target="_blank"
+      rel="noopener"
+      aria-label="Visit my YouTube profile"
+    >
+      <svg
+        width="86"
+        height="60"
+        viewBox="0 0 86 60"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M83.7812 9.53125C85.6562 16.0938 85.6562 30.1562 85.6562 30.1562C85.6562 30.1562 85.6562 44.0625 83.7812 50.7812C82.8438 54.5312 79.875 57.3438 76.2812 58.2812C69.5625 60 43 60 43 60C43 60 16.2812 60 9.5625 58.2812C5.96875 57.3438 3 54.5312 2.0625 50.7812C0.1875 44.0625 0.1875 30.1562 0.1875 30.1562C0.1875 30.1562 0.1875 16.0938 2.0625 9.53125C3 5.78125 5.96875 2.8125 9.5625 1.875C16.2812 0 43 0 43 0C43 0 69.5625 0 76.2812 1.875C79.875 2.8125 82.8438 5.78125 83.7812 9.53125ZM34.25 42.8125L56.4375 30.1562L34.25 17.5V42.8125Z"
+        />
+      </svg>
+    </a>
+  </div>
+  <div class="labs-ripple labs-ripple-center opt">
+    <a
+      href="https://mastodon.world/@konstantindenerz"
+      target="_blank"
+      rel="noopener"
+      aria-label="Visit my Mastodon profile"
+    >
+      <svg
+        width="67"
+        height="73"
+        viewBox="0 0 67 73"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M66.6562 25.125C66.6562 25.125 66.6562 36.2188 65.25 44.0312C64.1562 49.0312 56.5 54.3438 47.75 55.4375C44.625 55.75 33.2188 57.625 19.9375 54.3438C19.9375 55.125 19.9375 55.9062 19.9375 56.5312C21.0312 64.3438 27.75 64.8125 34 64.9688C40.4062 65.2812 46.0312 63.4062 46.0312 63.4062L46.3438 69.1875C46.3438 69.1875 41.8125 71.5312 34 72C29.625 72.3125 24.1562 71.8438 17.75 70.2812C0.25 65.5938 1.34375 43.0938 1.34375 25.125C1.34375 9.8125 11.1875 5.4375 11.1875 5.4375C20.875 1.0625 46.8125 0.90625 56.6562 5.4375C56.6562 5.4375 66.6562 9.8125 66.6562 25.125ZM54.7812 44.6562C54.7812 25.5938 55.7188 21.5312 51.9688 17.3125C47.9062 12.7812 39.4688 12.4688 35.7188 18.25L34 21.2188L32.125 18.25C28.375 12.4688 19.9375 12.7812 15.875 17.3125C12.125 21.5312 13.0625 25.5938 13.0625 44.6562H20.25V26.8438C20.25 19.0312 30.25 18.7188 30.25 27.7812V37.625H37.5938V27.9375C37.5938 18.7188 47.5938 19.0312 47.5938 26.8438V44.6562H54.7812Z"
+        />
+      </svg>
+    </a>
+  </div>
+  <div class="labs-ripple labs-ripple-center">
+    <a
+      href="https://bsky.app/profile/konstantindenerz.bsky.social"
+      target="_blank"
+      rel="noopener"
+      aria-label="Visit my Bluesky profile"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+        
+        <path
+          d="M111.8 62.2C170.2 105.9 233 194.7 256 242.4c23-47.6 85.8-136.4 144.2-180.2c42.1-31.6 110.3-56 110.3 21.8c0 15.5-8.9 130.5-14.1 149.2C478.2 298 412 314.6 353.1 304.5c102.9 17.5 129.1 75.5 72.5 133.5c-107.4 110.2-154.3-27.6-166.3-62.9l0 0c-1.7-4.9-2.6-7.8-3.3-7.8s-1.6 3-3.3 7.8l0 0c-12 35.3-59 173.1-166.3 62.9c-56.5-58-30.4-116 72.5-133.5C100 314.6 33.8 298 15.7 233.1C10.4 214.4 1.5 99.4 1.5 83.9c0-77.8 68.2-53.4 110.3-21.8z"
+        />
+      </svg>
+    </a>
+  </div>
+  <div class="labs-ripple labs-ripple-center">
+    <a
+      href="mailto:konstantin.denerz+hello-friend@gmail.com"
+      target="_blank"
+      rel="noopener"
+      aria-label="Send me an email"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+        
+        <path
+          d="M48 64c-26.5 0-48 21.5-48 48 0 15.1 7.1 29.3 19.2 38.4l208 156c17.1 12.8 40.5 12.8 57.6 0l208-156c12.1-9.1 19.2-23.3 19.2-38.4 0-26.5-21.5-48-48-48L48 64zM0 196L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-188-198.4 148.8c-34.1 25.6-81.1 25.6-115.2 0L0 196z"
+        />
+      </svg>
+    </a>
+  </div>
+  <div class="labs-ripple labs-ripple-center opt">
+    <a
+      href="/index.xml"
+      target="_blank"
+      rel="noopener"
+      aria-label="Subscribe to RSS feed"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="26"
+        height="26"
+        viewBox="0 0 26 26"
+      >
+        <g id="Group_1" data-name="Group 1" transform="translate(-673 -356)">
+          <rect
+            id="Rectangle_1"
+            data-name="Rectangle 1"
+            width="26"
+            height="26"
+            rx="13"
+            transform="translate(673 356)"
+            fill="red"
+            opacity="0"
+          />
+          <path
+            id="Path_2"
+            data-name="Path 2"
+            d="M17.5,1.25A17.5,17.5,0,0,0,0-16.25v2.5a15,15,0,0,1,15,15ZM0-11.25v2.5a10,10,0,0,1,10,10h2.5A12.5,12.5,0,0,0,0-11.25Zm5,10a2.5,2.5,0,0,0-2.5-2.5A2.5,2.5,0,0,0,0-1.25a2.5,2.5,0,0,0,2.5,2.5A2.5,2.5,0,0,0,5-1.25Z"
+            transform="translate(677 376)"
+          />
+        </g>
+      </svg>
+    </a>
+  </div>
+</div>
+
+<div class="footer">
+  <div class="static-links">
+    <a
+      class="static-link imprint labs-ripple"
+      href="/legal-disclosure"
+      aria-label="Legal Disclosure"
+      >Legal Disclosure</a
+    >
+    <a
+      class="static-link policy labs-ripple"
+      href="/privacy-policy"
+      aria-label="Privacy Policy"
+      >Privacy Policy</a
+    >
+  </div>
+  <div class="copyright">© 2026 Konstantin Denerz. All rights reserved.</div>
+</div>
+<textarea id="clipboard-input" class="visually-hidden" aria-hidden="true" tabindex="-1"></textarea>
+        <div id="labs-snackbar"></div>
+    </body>
+</html>
+
