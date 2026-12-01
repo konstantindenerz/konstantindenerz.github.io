@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=4200&amp;path=livereload" data-no-instant defer></script>
+<html lang="en"><head>
   <meta charset="utf-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta
@@ -24,7 +24,7 @@
   />
   <meta http-equiv="Pragma" content="no-cache" />
     
-  <meta name="twitter:image" content="http://localhost:4200/images/gibson/cover-gibson-social.733ea22422b6a814e26cfb0d8d8519f173d45bc11bf03c957ac1e4e1d10d07ba.webp" />
+  <meta name="twitter:image" content="https://konstantin-denerz.com/images/gibson/cover-gibson-social.12e315db257b50c8b8bcce49b1b0d6e5f3aae41c2d033588d5c6e645529f0fa3.webp" />
   
   <meta
     name="twitter:card"
@@ -51,9 +51,9 @@
   
   <meta property="og:type" content="article" />
   
-  <meta property="article:published_time" content="2026-11-24" />
+  <meta property="article:published_time" content="2026-12-01" />
   
-  <meta property="og:url" content="http://localhost:4200/build-the-gibson-in-your-terminal/" />
+  <meta property="og:url" content="https://konstantin-denerz.com/build-the-gibson-in-your-terminal/" />
   <meta property="og:site_name" content="Konstantin Denerz" />
   
   <meta property="article:tag" content="cliamp" />
@@ -64,7 +64,7 @@
   
   <meta property="article:tag" content="Creative Coding" />
     
-  <meta property="og:image" content="http://localhost:4200/images/gibson/cover-gibson-social.733ea22422b6a814e26cfb0d8d8519f173d45bc11bf03c957ac1e4e1d10d07ba.webp" />
+  <meta property="og:image" content="https://konstantin-denerz.com/images/gibson/cover-gibson-social.12e315db257b50c8b8bcce49b1b0d6e5f3aae41c2d033588d5c6e645529f0fa3.webp" />
   
 
   <meta
@@ -101,7 +101,7 @@
   <link rel="expect" href="#post-hero-title" blocking="render" />
   
   
-  <link rel="stylesheet" href="http://localhost:4200/sass/main.min.4d321fee53923905dcd8f14f8b34bffc4eb8c0e242c764ec912bd91db19ed492.css" />
+  <link rel="stylesheet" href="https://konstantin-denerz.com/sass/main.min.e2509e9b44a56c62e596435c036289f3602dbae4a1b618c200c3e39e0c69e128.css" />
    
 
   
@@ -359,34 +359,7 @@ src="https://codepen.io/assets/embed/ei.js"
 </span></span><span class="line"><span class="cl">git clone https://github.com/konstantindenerz/article-cliamp-visualizer
 </span></span><span class="line"><span class="cl"><span class="nb">cd</span> article-cliamp-visualizer</span></span></code></pre>
 </figure>
-<p>Steps 1 to 5 run on v2.4.1, the current release. The kicks in step 6 need a newer build:</p>
-
-<details class="fold">
-	<summary>Build cliamp from main</summary>
-	<p>Up to v2.4.1 the flashes in step 6 don&rsquo;t match the kicks. The end of that step says why. The fix is merged, but there is no release with it yet. Until then you can build cliamp yourself, next to the repo of this article:</p>
-  
-<figure class="highlight">
-  <figcaption>
-    <span class="icon">
-      <i class="devicon-bash-plain" title="sh"></i>
-    </span>
-  </figcaption>
-  <pre
-    tabindex="0"
-    class="chroma"
-  ><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">brew install go flac libvorbis libogg mpg123 pkg-config
-</span></span><span class="line"><span class="cl">git clone https://github.com/bjarneo/cliamp ../cliamp
-</span></span><span class="line"><span class="cl">make -C ../cliamp</span></span></code></pre>
-</figure>
-<p>The binary <code>../cliamp/cliamp</code> reads the same plugins folder as the installed one. Start it instead of <code>cliamp</code> when you get to step 6.</p>
-</details>
-
-<style>
-.fold { margin: 1.5rem 0; padding: .75rem 1rem; border: var(--labs-separator); border-radius: .5rem; }
-.fold summary { cursor: pointer; font-weight: bold; }
-.fold[open] summary { margin-bottom: 1rem; }
-.fold > :last-child { margin-bottom: 0; }
-</style>
+<p>You need v2.5.0 or newer for the kicks in step 6. <code>cliamp --version</code> shows what you have.</p>
 <p>A visualizer plugin is a Lua file with a <code>render</code> function. cliamp runs it in <a href="https://github.com/yuin/gopher-lua">gopher-lua</a>, a Lua 5.1 VM. While music plays, it calls <code>render</code> about 20 times per second and displays the string it returns:</p>
   
 <figure class="highlight">
@@ -394,7 +367,7 @@ src="https://codepen.io/assets/embed/ei.js"
     <span class="icon">
       <i class="devicon-lua-plain" title="lua"></i>
     </span>
-    <span class="title"><a href="https://github.com/konstantindenerz/article-cliamp-visualizer/blob/e12e02a/1-hello.lua#L3-L17">1-hello.lua:3</a></span>
+    <span class="title"><a href="https://github.com/konstantindenerz/article-cliamp-visualizer/blob/4f556fb/1-hello.lua#L3-L17">1-hello.lua:3</a></span>
   </figcaption>
   <pre
     tabindex="0"
@@ -423,6 +396,7 @@ src="https://codepen.io/assets/embed/ei.js"
 <li>A function can return several values.</li>
 <li><code>a and b or c</code> is the ternary, as long as <code>b</code> is not <code>false</code> or <code>nil</code>.</li>
 <li><code>function p:render(bands)</code> is short for <code>function p.render(self, bands)</code>.</li>
+<li><code>~=</code> means not equal, and <code>..</code> joins two strings.</li>
 </ul>
 <p>You don&rsquo;t have to install Lua. It&rsquo;s part of cliamp.</p>
 <p>Now copy the file and trust it:</p>
@@ -440,7 +414,7 @@ src="https://codepen.io/assets/embed/ei.js"
 </span></span><span class="line"><span class="cl">cp 1-hello.lua ~/.config/cliamp/plugins/mini-gibson.lua
 </span></span><span class="line"><span class="cl">cliamp plugins trust mini-gibson</span></span></code></pre>
 </figure>
-<p>cliamp runs a plugin only if you approved exactly this content, and it loads plugins only when it starts. So after every edit you have to call <code>trust</code> again and restart the player. The following steps work the same way. Each one is a complete file that replaces <code>mini-gibson.lua</code>, and <code>-y</code> skips the question:</p>
+<p><code>trust</code> shows the hash of the file and asks you once. If it worked, it prints nothing more. cliamp runs a plugin only if you approved exactly this content, and it loads plugins only when it starts. So after every edit you have to call <code>trust</code> again and restart the player. The following steps work the same way. Each one is a complete file that replaces <code>mini-gibson.lua</code>, and <code>-y</code> skips the question:</p>
   
 <figure class="highlight">
   <figcaption>
@@ -455,9 +429,9 @@ src="https://codepen.io/assets/embed/ei.js"
 </figure>
 <p>To see what a step adds, run <code>git diff --no-index 4-city.lua 5-glass.lua</code>.</p>
 <p>Start cliamp with some music, for example with <code>cliamp ~/Music</code>, and press <code class="shortcut-key">Space</code>
- to play it. Press <code class="shortcut-key">v</code>
- until you see Mini Gibson and <code class="shortcut-key">V</code>
- for full screen. If Mini Gibson is not in the list, quit cliamp and look at the terminal. A missing <code>trust</code> is reported there when cliamp starts, in a line that begins with <code>lua plugins:</code>. A syntax error already shows up when you call <code>trust</code>. Errors that happen later in <code>render</code> are written to <code>~/.config/cliamp/plugins.log</code>, and so is everything you <code>print</code>.</p>
+ to play it. Press <code class="shortcut-key">V</code>
+ for full screen and then <code class="shortcut-key">v</code>
+ until the line at the bottom says <code>Mode:Mini Gibson</code>. The normal view doesn&rsquo;t show the name of a visualizer. If Mini Gibson is not in the list, quit cliamp and look at the terminal. A missing <code>trust</code> is reported there when cliamp starts, in a line that begins with <code>lua plugins:</code>. A syntax error already shows up when you call <code>trust</code>. Errors that happen later in <code>render</code> are written to <code>~/.config/cliamp/plugins.log</code>, and so is everything you <code>print</code>. Of these errors cliamp logs only the first one until you restart it.</p>
 <p>Every row is one band, the lowest at the top, and after ten rows the pattern starts again:</p>
 <div class="gibson-block">
 <figure class="gibson gibson-live" data-module="/js/gibson-live.min.708b82829addcf0ad7c2c785be9968823a4e9bdc8f969471d04ced4f013d0520.js" data-file="1-hello.lua" data-knobs="" data-base="/gibson/">
@@ -559,7 +533,7 @@ src="https://codepen.io/assets/embed/ei.js"
     <span class="icon">
       <i class="devicon-lua-plain" title="lua"></i>
     </span>
-    <span class="title"><a href="https://github.com/konstantindenerz/article-cliamp-visualizer/blob/e12e02a/2-braille.lua#L14-L21">2-braille.lua:14</a></span>
+    <span class="title"><a href="https://github.com/konstantindenerz/article-cliamp-visualizer/blob/4f556fb/2-braille.lua#L14-L21">2-braille.lua:14</a></span>
   </figcaption>
   <pre
     tabindex="0"
@@ -580,7 +554,7 @@ src="https://codepen.io/assets/embed/ei.js"
     <span class="icon">
       <i class="devicon-lua-plain" title="lua"></i>
     </span>
-    <span class="title"><a href="https://github.com/konstantindenerz/article-cliamp-visualizer/blob/e12e02a/2-braille.lua#L34-L43">2-braille.lua:34</a></span>
+    <span class="title"><a href="https://github.com/konstantindenerz/article-cliamp-visualizer/blob/4f556fb/2-braille.lua#L34-L43">2-braille.lua:34</a></span>
   </figcaption>
   <pre
     tabindex="0"
@@ -604,7 +578,7 @@ src="https://codepen.io/assets/embed/ei.js"
     <span class="icon">
       <i class="devicon-lua-plain" title="lua"></i>
     </span>
-    <span class="title"><a href="https://github.com/konstantindenerz/article-cliamp-visualizer/blob/e12e02a/2-braille.lua#L45-L54">2-braille.lua:45</a></span>
+    <span class="title"><a href="https://github.com/konstantindenerz/article-cliamp-visualizer/blob/4f556fb/2-braille.lua#L45-L54">2-braille.lua:45</a></span>
   </figcaption>
   <pre
     tabindex="0"
@@ -620,7 +594,7 @@ src="https://codepen.io/assets/embed/ei.js"
 </span></span><span class="line"><span class="ln">53</span><span class="cl">  <span class="kr">return</span> <span class="n">table.concat</span><span class="p">(</span><span class="n">lines</span><span class="p">,</span> <span class="s2">&#34;</span><span class="se">\n</span><span class="s2">&#34;</span><span class="p">)</span>
 </span></span><span class="line"><span class="ln">54</span><span class="cl"><span class="kr">end</span></span></span></code></pre>
 </figure>
-<p>As a first test, <a href="https://github.com/konstantindenerz/article-cliamp-visualizer/blob/e12e02a/2-braille.lua">2-braille.lua</a> draws a sine wave with a different amplitude for each band, so it jumps where two bands meet:</p>
+<p>As a first test, <a href="https://github.com/konstantindenerz/article-cliamp-visualizer/blob/4f556fb/2-braille.lua">2-braille.lua</a> draws a sine wave with a different amplitude for each band, so it jumps where two bands meet:</p>
 <div class="gibson-block">
 <figure class="gibson gibson-live" data-module="/js/gibson-live.min.708b82829addcf0ad7c2c785be9968823a4e9bdc8f969471d04ced4f013d0520.js" data-file="2-braille.lua" data-knobs="" data-base="/gibson/">
   <figcaption>
@@ -651,8 +625,7 @@ src="https://codepen.io/assets/embed/ei.js"
 <script type="module" src="/js/gibson-loader.min.750b8ccd05f3bc188749f5427c4f3bab7c5f6c25da7a9db98ebec3d7beac731d.js"></script>
 
 
-<p>From the next step on you want full screen (<code class="shortcut-key">V</code>
-). The normal panel is only seven rows high.</p>
+<p>From the next step on you need the full screen. The normal panel is only seven rows high.</p>
 <h2 id="step-3-a-camera">Step 3: A Camera</h2>
 <p>In the world x points to the right, y up and z along the street. A tower is one unit wide. For the perspective I divide x and y by the distance z. Something that is twice as far away is drawn half as far from the center. Here is the camera from the side:</p>
 <figure class="sketch small">
@@ -697,7 +670,7 @@ src="https://codepen.io/assets/embed/ei.js"
     <span class="icon">
       <i class="devicon-lua-plain" title="lua"></i>
     </span>
-    <span class="title"><a href="https://github.com/konstantindenerz/article-cliamp-visualizer/blob/e12e02a/3-camera.lua#L58-L67">3-camera.lua:58</a></span>
+    <span class="title"><a href="https://github.com/konstantindenerz/article-cliamp-visualizer/blob/4f556fb/3-camera.lua#L58-L67">3-camera.lua:58</a></span>
   </figcaption>
   <pre
     tabindex="0"
@@ -719,14 +692,14 @@ src="https://codepen.io/assets/embed/ei.js"
 <li>Behind the camera z is negative, which flips the sign, and the line would run through the whole picture in the wrong direction. I cut the line at a plane right in front of the camera before it&rsquo;s projected.</li>
 <li>A line on the ground next to the camera can have thousands of dots, and most of them are outside of the panel. I clip it to the four edges with the <a href="https://en.wikipedia.org/wiki/Liang%E2%80%93Barsky_algorithm">Liang–Barsky algorithm</a>, so only the visible part costs time.</li>
 </ul>
-<p><code>line</code> draws one line between two points in the world and handles both cases. Every point of the line is a + t · (b − a), so t is 0 at a and 1 at b. <code>t0</code> and <code>t1</code> are the ends of the part we can see:</p>
+<p><code>line</code> draws one line between two points in the world and handles both cases. On the screen it runs from a to b, and every point of it is a + t · (b − a), so t is 0 at a and 1 at b. <code>t0</code> and <code>t1</code> are the ends of the part we can see:</p>
   
 <figure class="highlight">
   <figcaption>
     <span class="icon">
       <i class="devicon-lua-plain" title="lua"></i>
     </span>
-    <span class="title"><a href="https://github.com/konstantindenerz/article-cliamp-visualizer/blob/e12e02a/3-camera.lua#L80-L106">3-camera.lua:80</a></span>
+    <span class="title"><a href="https://github.com/konstantindenerz/article-cliamp-visualizer/blob/4f556fb/3-camera.lua#L80-L106">3-camera.lua:80</a></span>
   </figcaption>
   <pre
     tabindex="0"
@@ -767,7 +740,7 @@ src="https://codepen.io/assets/embed/ei.js"
     <span class="icon">
       <i class="devicon-lua-plain" title="lua"></i>
     </span>
-    <span class="title"><a href="https://github.com/konstantindenerz/article-cliamp-visualizer/blob/e12e02a/3-camera.lua#L69-L78">3-camera.lua:69</a></span>
+    <span class="title"><a href="https://github.com/konstantindenerz/article-cliamp-visualizer/blob/4f556fb/3-camera.lua#L69-L78">3-camera.lua:69</a></span>
   </figcaption>
   <pre
     tabindex="0"
@@ -821,8 +794,8 @@ src="https://codepen.io/assets/embed/ei.js"
 <script type="module" src="/js/gibson-loader.min.750b8ccd05f3bc188749f5427c4f3bab7c5f6c25da7a9db98ebec3d7beac731d.js"></script>
 
 
-<p>The left edge works the same in the other direction. There <code>d</code> is <code>-dx</code>, and <code>q</code> is <code>ax</code>, the way from the left edge to a. A line that runs parallel to an edge has a <code>d</code> of 0. If it&rsquo;s outside, <code>clip</code> returns a <code>t1</code> of -1 and <code>line</code> gives up.</p>
-<p>The position of the camera is <code>frame * SPEED</code>. cliamp doesn&rsquo;t increase the frame counter while the player is paused, so the flight stops together with the music. This is how <a href="https://github.com/konstantindenerz/article-cliamp-visualizer/blob/e12e02a/3-camera.lua">3-camera.lua</a> looks, with a grid on the ground and one tower:</p>
+<p>The left edge works the same in the other direction. There <code>d</code> is <code>-dx</code>, and <code>q</code> is <code>ax</code>, the way from the left edge to a. A line that runs parallel to an edge has a <code>d</code> of 0. If it&rsquo;s outside, <code>clip</code> returns a <code>t1</code> of -1, which is below every <code>t0</code>, and <code>line</code> gives up.</p>
+<p>The position of the camera is <code>frame * SPEED</code>. cliamp doesn&rsquo;t increase the frame counter while the player is paused, so the flight stops together with the music. This is how <a href="https://github.com/konstantindenerz/article-cliamp-visualizer/blob/4f556fb/3-camera.lua">3-camera.lua</a> looks, with a grid on the ground and one tower:</p>
 <div class="gibson-block">
 <figure class="gibson gibson-live" data-module="/js/gibson-live.min.708b82829addcf0ad7c2c785be9968823a4e9bdc8f969471d04ced4f013d0520.js" data-file="3-camera.lua" data-knobs="EYE,SPEED" data-base="/gibson/">
   <figcaption>
@@ -862,7 +835,7 @@ src="https://codepen.io/assets/embed/ei.js"
     <span class="icon">
       <i class="devicon-lua-plain" title="lua"></i>
     </span>
-    <span class="title"><a href="https://github.com/konstantindenerz/article-cliamp-visualizer/blob/e12e02a/4-city.lua#L163-L175">4-city.lua:163</a></span>
+    <span class="title"><a href="https://github.com/konstantindenerz/article-cliamp-visualizer/blob/4f556fb/4-city.lua#L163-L175">4-city.lua:163</a></span>
   </figcaption>
   <pre
     tabindex="0"
@@ -881,7 +854,7 @@ src="https://codepen.io/assets/embed/ei.js"
 </span></span><span class="line"><span class="ln">174</span><span class="cl">  <span class="kr">return</span> <span class="n">encode</span><span class="p">()</span>
 </span></span><span class="line"><span class="ln">175</span><span class="cl"><span class="kr">end</span></span></span></code></pre>
 </figure>
-<p><code>clear</code> empties the canvas and keeps the new size. That&rsquo;s why the parameters are called <code>new_rows</code> and <code>new_cols</code>. <code>BLOCK</code> is the distance from one tower to the next. When the camera reaches the next row, <code>here</code> is increased by one. The row behind us isn&rsquo;t visited anymore, and the loop reaches one row farther. Each lot has an index across the street (<code>i</code>) and one along the street (<code>j</code>). Here are the lots from above:</p>
+<p><code>clear</code> empties the canvas and keeps the new size. That&rsquo;s why the parameters are called <code>new_rows</code> and <code>new_cols</code>. The first one is <code>_</code> because this step doesn&rsquo;t use the bands. <code>BLOCK</code> is the distance from one tower to the next. When the camera reaches the next row, <code>here</code> is increased by one. The row behind us isn&rsquo;t visited anymore, and the loop reaches one row farther. Each lot has an index across the street (<code>i</code>) and one along the street (<code>j</code>). Here are the lots from above:</p>
 <figure class="sketch small">
 <svg viewBox="0 0 460 306" role="img" aria-label="The lots from above. Eight lots lie across the street, with i from -4 to 3, and seven rows along it, with j from here to here + 6. The street runs between lot -1 and lot 0, and the camera is on it in row here. BLOCK is the distance between two towers. A few lots are empty.">
 <path class="guide" d="M240 24V270M325 268V286M359 268V286"/>
@@ -906,14 +879,14 @@ src="https://codepen.io/assets/embed/ei.js"
 <text x="342" y="300" text-anchor="middle">BLOCK</text>
 </svg>
 </figure>
-<p>I calculate everything else from a hash of <code>i</code> and <code>j</code>. You may know the <a href="https://thebookofshaders.com/10/">formula</a> from shaders. Its numbers are arbitrary. They only have to mix well:</p>
+<p>I calculate everything else from a hash of <code>i</code> and <code>j</code>. You may know the <a href="https://thebookofshaders.com/10/">formula</a> from shaders. Its numbers are arbitrary. They only have to mix well. The sine is multiplied by a large number and only the fraction is kept, so two neighbors get values that have nothing to do with each other:</p>
   
 <figure class="highlight">
   <figcaption>
     <span class="icon">
       <i class="devicon-lua-plain" title="lua"></i>
     </span>
-    <span class="title"><a href="https://github.com/konstantindenerz/article-cliamp-visualizer/blob/e12e02a/4-city.lua#L127-L131">4-city.lua:127</a></span>
+    <span class="title"><a href="https://github.com/konstantindenerz/article-cliamp-visualizer/blob/4f556fb/4-city.lua#L127-L131">4-city.lua:127</a></span>
   </figcaption>
   <pre
     tabindex="0"
@@ -931,7 +904,7 @@ src="https://codepen.io/assets/embed/ei.js"
     <span class="icon">
       <i class="devicon-lua-plain" title="lua"></i>
     </span>
-    <span class="title"><a href="https://github.com/konstantindenerz/article-cliamp-visualizer/blob/e12e02a/4-city.lua#L147-L159">4-city.lua:147</a></span>
+    <span class="title"><a href="https://github.com/konstantindenerz/article-cliamp-visualizer/blob/4f556fb/4-city.lua#L147-L159">4-city.lua:147</a></span>
   </figcaption>
   <pre
     tabindex="0"
@@ -950,9 +923,9 @@ src="https://codepen.io/assets/embed/ei.js"
 </span></span><span class="line"><span class="ln">158</span><span class="cl">  <span class="n">box</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">TALL</span> <span class="o">*</span> <span class="p">(</span><span class="mf">0.7</span> <span class="o">+</span> <span class="mf">0.9</span> <span class="o">*</span> <span class="n">hash</span><span class="p">(</span><span class="n">id</span><span class="p">,</span> <span class="mi">2</span><span class="p">)))</span>
 </span></span><span class="line"><span class="ln">159</span><span class="cl"><span class="kr">end</span></span></span></code></pre>
 </figure>
-<p><code>tower</code> skips a lot when the whole tower is behind us (<code>HALF</code> is half its width) or farther away than <code>VIEW</code>. <code>id</code> is one number for the lot, made from <code>i</code> and <code>j</code>. A lot always gets the same values, so a tower doesn&rsquo;t change while we fly past it, although it isn&rsquo;t stored anywhere. The first hash (slot 1) decides whether the lot is empty. The second one sets the height, between 0.7 and 1.6 times <code>TALL</code>, which is 2.5.</p>
-<p>The <a href="https://github.com/konstantindenerz/article-cliamp-visualizer/blob/e12e02a/3-camera.lua#L114-L123">ground</a> works in a similar way. The lines along the street are attached to the camera, and only the lines across the street have a fixed position in the world, which is enough to see the movement.</p>
-<p>A <a href="https://github.com/konstantindenerz/article-cliamp-visualizer/blob/e12e02a/4-city.lua#L134-L145">box</a> has twelve edges, and I draw seven of them: four for the front and three for the side that faces the street. With so few dots I couldn&rsquo;t tell the other five apart anyway. The result is <a href="https://github.com/konstantindenerz/article-cliamp-visualizer/blob/e12e02a/4-city.lua">4-city.lua</a>. If you watch the end of the street, you will notice that new towers suddenly pop up:</p>
+<p><code>tower</code> skips a lot when the whole tower is behind us (<code>HALF</code> is half its width) or farther away than <code>VIEW</code>. <code>id</code> is one number for the lot, made from <code>i</code> and <code>j</code>. A lot always gets the same values, so a tower doesn&rsquo;t change while we fly past it, although it isn&rsquo;t stored anywhere. The first hash (slot 1) leaves one lot in ten empty. The second one sets the height, between 0.7 and 1.6 times <code>TALL</code>, which is 2.5.</p>
+<p>The <a href="https://github.com/konstantindenerz/article-cliamp-visualizer/blob/4f556fb/3-camera.lua#L114-L123">ground</a> works in a similar way. The lines along the street are attached to the camera, and only the lines across the street have a fixed position in the world, which is enough to see the movement.</p>
+<p>A <a href="https://github.com/konstantindenerz/article-cliamp-visualizer/blob/4f556fb/4-city.lua#L134-L145">box</a> has twelve edges, and I draw seven of them: four for the front and three for the side that faces the street. With so few dots I couldn&rsquo;t tell the other five apart anyway. The result is <a href="https://github.com/konstantindenerz/article-cliamp-visualizer/blob/4f556fb/4-city.lua">4-city.lua</a>. If you watch the end of the street, you will notice that new towers suddenly pop up:</p>
 <div class="gibson-block">
 <figure class="gibson gibson-live" data-module="/js/gibson-live.min.708b82829addcf0ad7c2c785be9968823a4e9bdc8f969471d04ced4f013d0520.js" data-file="4-city.lua" data-knobs="TALL,VIEW,EMPTY" data-base="/gibson/">
   <figcaption>
@@ -965,11 +938,11 @@ src="https://codepen.io/assets/embed/ei.js"
     </span>
   </figcaption>
   <div class="stage" style="aspect-ratio: 1680 / 920">
-<video data-clip width="100%" controls playsinline preload="none" class="labs-variant-default" data-loop muted loop data-poster="http://localhost:4200/images/gibson/step-4.8b880e0cbcb3e0b7f6776c22f2ff0db2663171d8905275dc16f1f7699e5d05d7c171f65b5b5e8da5690ae0126fbb493ef3bc89e96d935e7cf51e6fbd1bb313f0.jpg" style="aspect-ratio: 1680 / 920" aria-label="The outlines of many towers along a street">
-  <source src="http://localhost:4200/videos/gibson/city.23e9b97ac68265bceae542ebb14988a1da7356dfc5d043b16081a582368f100b4bbac4e2a2be1edd98f6ecff1508b83a03fcde837c5fc54cc3ac1ac9aa4a3746.mp4" type="video/mp4">
+<video data-clip width="100%" controls playsinline preload="none" class="labs-variant-default" data-loop muted loop data-poster="https://konstantin-denerz.com/images/gibson/step-4.8b880e0cbcb3e0b7f6776c22f2ff0db2663171d8905275dc16f1f7699e5d05d7c171f65b5b5e8da5690ae0126fbb493ef3bc89e96d935e7cf51e6fbd1bb313f0.jpg" style="aspect-ratio: 1680 / 920" aria-label="The outlines of many towers along a street">
+  <source src="https://konstantin-denerz.com/videos/gibson/city.23e9b97ac68265bceae542ebb14988a1da7356dfc5d043b16081a582368f100b4bbac4e2a2be1edd98f6ecff1508b83a03fcde837c5fc54cc3ac1ac9aa4a3746.mp4" type="video/mp4">
 </video>
-<video data-clip width="100%" controls playsinline preload="none" class="labs-variant-synthwave" data-loop muted loop data-poster="http://localhost:4200/images/gibson/step-4-synthwave.3892f36be6bb3eb77bfd6dbdfce647229d32af332a8740a0a93635e9956c76b8c239865439cfdaeba23bc0435bf2e16c92758b7edd5f1a78f2f19a99107eefa1.jpg" style="aspect-ratio: 1680 / 920" aria-label="The outlines of many towers along a street">
-  <source src="http://localhost:4200/videos/gibson/city-synthwave.5bcfe004ddc73101dc2b140ad7248342e9a6105430192a256978bfd9a966aac0ee0a3dd62d2de3e3ed0d3353977f64f15a00f8e7cb3676763e56316b83f4f574.mp4" type="video/mp4">
+<video data-clip width="100%" controls playsinline preload="none" class="labs-variant-synthwave" data-loop muted loop data-poster="https://konstantin-denerz.com/images/gibson/step-4-synthwave.3892f36be6bb3eb77bfd6dbdfce647229d32af332a8740a0a93635e9956c76b8c239865439cfdaeba23bc0435bf2e16c92758b7edd5f1a78f2f19a99107eefa1.jpg" style="aspect-ratio: 1680 / 920" aria-label="The outlines of many towers along a street">
+  <source src="https://konstantin-denerz.com/videos/gibson/city-synthwave.5bcfe004ddc73101dc2b140ad7248342e9a6105430192a256978bfd9a966aac0ee0a3dd62d2de3e3ed0d3353977f64f15a00f8e7cb3676763e56316b83f4f574.mp4" type="video/mp4">
 </video>
 
   </div>
@@ -984,14 +957,14 @@ src="https://codepen.io/assets/embed/ei.js"
 
 
 <h2 id="step-5-fog-and-glass">Step 5: Fog and Glass</h2>
-<p>To hide the towers that pop up at the end of the street, I added fog. It also makes it easier to see which tower is in front. A color is an <a href="https://en.wikipedia.org/wiki/ANSI_escape_code#24-bit">escape sequence</a> in the string that <code>render</code> returns. It starts with <code>\27</code>, the Escape character in decimal. There are four shades of the tower color, and <a href="https://github.com/konstantindenerz/article-cliamp-visualizer/blob/e12e02a/5-glass.lua#L228-L230">the farther away</a> a tower is, the closer its shade is to the background of the terminal:</p>
+<p>To hide the towers that pop up at the end of the street, I added fog. It also makes it easier to see which tower is in front. A color is an <a href="https://en.wikipedia.org/wiki/ANSI_escape_code#24-bit">escape sequence</a> in the string that <code>render</code> returns. It starts with <code>\27</code>, the Escape character in decimal. There are four shades of the tower color, and <a href="https://github.com/konstantindenerz/article-cliamp-visualizer/blob/4f556fb/5-glass.lua#L228-L230">the farther away</a> a tower is, the closer its shade is to the background of the terminal:</p>
   
 <figure class="highlight">
   <figcaption>
     <span class="icon">
       <i class="devicon-lua-plain" title="lua"></i>
     </span>
-    <span class="title"><a href="https://github.com/konstantindenerz/article-cliamp-visualizer/blob/e12e02a/5-glass.lua#L17-L25">5-glass.lua:17</a></span>
+    <span class="title"><a href="https://github.com/konstantindenerz/article-cliamp-visualizer/blob/4f556fb/5-glass.lua#L17-L25">5-glass.lua:17</a></span>
   </figcaption>
   <pre
     tabindex="0"
@@ -1006,8 +979,9 @@ src="https://codepen.io/assets/embed/ei.js"
 </span></span><span class="line"><span class="ln">24</span><span class="cl">  <span class="kr">return</span> <span class="n">string.format</span><span class="p">(</span><span class="s2">&#34;</span><span class="se">\27</span><span class="s2">[%d;2;%d;%d;%dm&#34;</span><span class="p">,</span> <span class="n">kind</span><span class="p">,</span> <span class="n">c</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">c</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">c</span><span class="p">[</span><span class="mi">3</span><span class="p">])</span>
 </span></span><span class="line"><span class="ln">25</span><span class="cl"><span class="kr">end</span></span></span></code></pre>
 </figure>
-<p>The farthest shade still has 22% of the tower color, so a new tower appears faintly instead of out of nowhere. If several towers share a cell, the nearest shade wins. All shades are mixed from <code>BACK</code>, so set it to the background of your terminal: <code>#0f1320</code> becomes <code>{ 15, 19, 32 }</code>. Otherwise the fog fades into the wrong color. Ghostty shows its color with <code>ghostty +show-config | grep '^background ='</code>. If that prints nothing, you have the default, <code>#282c34</code>. Other terminals have it in their theme or settings.</p>
-<p>For the glass I use the only thing that is left, the background color of the cells. Every wall adds a value to the <code>haze</code> of the cells it covers. The walls are upright and the camera is level, so their sides stay vertical on the screen. Every column of a wall has exactly one top and one bottom, and I can fill it column by column. <code>a</code> and <code>b</code> are the two ends of the wall on the screen, each with an x, a top and a foot:</p>
+<p>All shades are mixed from <code>BACK</code>. The files have my background, <code>#0f1320</code> as <code>{ 15, 19, 32 }</code>, so put yours there before you run this step. Otherwise the fog fades into the wrong color and thin glass is darker than the cells without glass. Ghostty shows its color with <code>ghostty +show-config | grep '^background ='</code>. If that prints nothing, you have the default, <code>#282c34</code>. Other terminals have it in their theme or settings.</p>
+<p>The farthest shade still has 22% of the tower color, so a new tower appears faintly instead of out of nowhere. If several towers share a cell, the nearest shade wins. For this <code>set</code> stores a tier per cell, 1 for the ground and 2 to 5 for the towers from far to near, and keeps the highest. That&rsquo;s the <code>tier</code> on every <code>line</code> in the diff.</p>
+<p>For the glass I use the only thing that is left, the background color of the cells. Every wall adds a value to the <code>haze</code> of the cells it covers. The walls are upright and the camera is level, so their sides stay vertical on the screen. Every column of a wall has exactly one top and one bottom, and I can fill it column by column. <code>pane</code> does this for one wall. <code>box</code> calls it for the front and the side of a tower, and <code>amount</code> is the tint, which gets weaker with the fog. <code>a</code> and <code>b</code> are the two ends of the wall on the screen, each with an x, a top and a foot:</p>
 <figure class="sketch small">
 <svg viewBox="0 0 460 262" role="img" aria-label="A wall on the cells of the panel. Its left end a and its right end b each have a top and a foot, and the right end is shorter. One column is marked, with its top and foot between those of a and b. The cells with their center inside the wall are tinted.">
 <path class="tint" d="M126 30h26v44h-26zM126 74h26v44h-26zM126 118h26v44h-26zM126 162h26v44h-26zM152 30h26v44h-26zM152 74h26v44h-26zM152 118h26v44h-26zM152 162h26v44h-26zM178 74h26v44h-26zM178 118h26v44h-26zM178 162h26v44h-26zM204 74h26v44h-26zM204 118h26v44h-26zM230 74h26v44h-26zM230 118h26v44h-26zM256 74h26v44h-26zM256 118h26v44h-26zM282 74h26v44h-26zM282 118h26v44h-26zM308 74h26v44h-26zM308 118h26v44h-26z"/>
@@ -1032,7 +1006,7 @@ src="https://codepen.io/assets/embed/ei.js"
     <span class="icon">
       <i class="devicon-lua-plain" title="lua"></i>
     </span>
-    <span class="title"><a href="https://github.com/konstantindenerz/article-cliamp-visualizer/blob/e12e02a/5-glass.lua#L166-L173">5-glass.lua:166</a></span>
+    <span class="title"><a href="https://github.com/konstantindenerz/article-cliamp-visualizer/blob/4f556fb/5-glass.lua#L166-L173">5-glass.lua:166</a></span>
   </figcaption>
   <pre
     tabindex="0"
@@ -1047,14 +1021,14 @@ src="https://codepen.io/assets/embed/ei.js"
 </span></span><span class="line"><span class="ln">173</span><span class="cl">  <span class="kr">end</span></span></span></code></pre>
 </figure>
 <p><code>col * 2 + 1</code> is the center of a column in dots. A cell gets the tint if its center is inside the wall. That&rsquo;s what the 0.5 is for. A sum per cell is all I have to store, and since every pane has the same tint, I don&rsquo;t have to sort anything by depth. Towers don&rsquo;t have to hide each other either, because they are transparent.</p>
-<p>In the end the sum is capped at 1 and becomes one of 16 shades of <code>PANE</code>, the color of the glass. A cell without glass keeps the default background of the terminal:</p>
+<p>In the end the sum is capped at 1 and becomes one of 16 shades between the background and half of <code>PANE</code>, the color of the glass. A cell without glass keeps the default background of the terminal:</p>
   
 <figure class="highlight">
   <figcaption>
     <span class="icon">
       <i class="devicon-lua-plain" title="lua"></i>
     </span>
-    <span class="title"><a href="https://github.com/konstantindenerz/article-cliamp-visualizer/blob/e12e02a/5-glass.lua#L35-L40">5-glass.lua:35</a></span>
+    <span class="title"><a href="https://github.com/konstantindenerz/article-cliamp-visualizer/blob/4f556fb/5-glass.lua#L35-L40">5-glass.lua:35</a></span>
   </figcaption>
   <pre
     tabindex="0"
@@ -1066,7 +1040,7 @@ src="https://codepen.io/assets/embed/ei.js"
 </span></span><span class="line"><span class="ln">39</span><span class="cl">  <span class="n">GLASS</span><span class="p">[</span><span class="n">level</span><span class="p">]</span> <span class="o">=</span> <span class="n">shade</span><span class="p">(</span><span class="mi">48</span><span class="p">,</span> <span class="n">PANE</span><span class="p">,</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">level</span> <span class="o">/</span> <span class="n">LEVELS</span><span class="p">)</span>
 </span></span><span class="line"><span class="ln">40</span><span class="cl"><span class="kr">end</span></span></span></code></pre>
 </figure>
-<p><code>encode</code> writes an escape sequence only if the color changes between two cells. The eight dots of a cell share one color, so if a bright tower and the grid on the ground share a cell, the dots of the grid become bright as well. This is <a href="https://github.com/konstantindenerz/article-cliamp-visualizer/blob/e12e02a/5-glass.lua">5-glass.lua</a>:</p>
+<p><code>encode</code> writes an escape sequence only if the color changes between two cells. The eight dots of a cell share one color, so if a bright tower and the grid on the ground share a cell, the dots of the grid become bright as well. This is <a href="https://github.com/konstantindenerz/article-cliamp-visualizer/blob/4f556fb/5-glass.lua">5-glass.lua</a>:</p>
 <div class="gibson-block">
 <figure class="gibson gibson-live" data-module="/js/gibson-live.min.708b82829addcf0ad7c2c785be9968823a4e9bdc8f969471d04ced4f013d0520.js" data-file="5-glass.lua" data-knobs="LEVELS,VIEW" data-base="/gibson/">
   <figcaption>
@@ -1107,7 +1081,7 @@ src="https://codepen.io/assets/embed/ei.js"
     <span class="icon">
       <i class="devicon-lua-plain" title="lua"></i>
     </span>
-    <span class="title"><a href="https://github.com/konstantindenerz/article-cliamp-visualizer/blob/e12e02a/6-beat.lua#L187-L205">6-beat.lua:187</a></span>
+    <span class="title"><a href="https://github.com/konstantindenerz/article-cliamp-visualizer/blob/4f556fb/6-beat.lua#L187-L205">6-beat.lua:187</a></span>
   </figcaption>
   <pre
     tabindex="0"
@@ -1133,7 +1107,7 @@ src="https://codepen.io/assets/embed/ei.js"
 </span></span><span class="line"><span class="ln">205</span><span class="cl"><span class="kr">end</span></span></span></code></pre>
 </figure>
 <p>The check at the top is there because cliamp also calls <code>render</code> after a key press, with the same <code>frame</code> as before. Without the check <code>thump</code> would fade with every key you press.</p>
-<p><code>RISE</code> is 0.08. cliamp <a href="https://github.com/bjarneo/cliamp/blob/v2.4.1/ui/vis_analyze.go#L237">maps 50 dB</a> to the values from 0 to 1, so this is a rise of 4 dB, summed over the three bands. A quiet track needs the same rise as a loud one. Because of the smoothing a kick can rise for several frames, so the detection pauses for <code>GAP</code> frames after each hit.</p>
+<p><code>RISE</code> is 0.08. cliamp <a href="https://github.com/bjarneo/cliamp/blob/v2.5.0/ui/vis_analyze.go#L257">maps 50 dB</a> to the values from 0 to 1, so this is a rise of 4 dB, summed over the three bands. A quiet track needs the same rise as a loud one, as long as its bands stay above 0. cliamp lowers them with its own volume, so turn down your speakers and not the player. Because of the smoothing a kick can rise for several frames, so the detection pauses for <code>GAP</code> frames after each hit. <code>since</code> counts them.</p>
 <p>Here is the detection on four seconds of a generated house track. Drag <code>RISE</code> and <code>GAP</code> and watch the threshold and the pause:</p>
 <div class="gibson-block">
 <figure class="gibson gibson-kicks" style="--lines: 2" data-module="/js/gibson-kicks.min.7a43bd7cfc0e65b220f7d52a9f93228d465683d03205b8458217146c5e461439.js" data-lines="gap,rise" data-base="/gibson/"></figure>
@@ -1143,6 +1117,7 @@ src="https://codepen.io/assets/embed/ei.js"
 
 
 <p><code>GAP</code> counts frames, like <code>SPEED</code> and the fading of <code>thump</code>. At 20 frames per second it is 250 ms.</p>
+<p>A snare with a lot of body lifts the same three bands. In a rock track the city also flashes on the snare.</p>
 <p><code>thump</code> is 1 on a kick and loses a third with every frame. I use it to make the towers a bit taller and the glass denser, to light up the nearest edges and to zoom in by 6%. Each tower also follows one of the ten bands, picked by a third hash. That&rsquo;s why <code>listen</code> keeps all ten in <code>level</code>:</p>
   
 <figure class="highlight">
@@ -1150,7 +1125,7 @@ src="https://codepen.io/assets/embed/ei.js"
     <span class="icon">
       <i class="devicon-lua-plain" title="lua"></i>
     </span>
-    <span class="title"><a href="https://github.com/konstantindenerz/article-cliamp-visualizer/blob/e12e02a/6-beat.lua#L260-L261">6-beat.lua:260</a></span>
+    <span class="title"><a href="https://github.com/konstantindenerz/article-cliamp-visualizer/blob/4f556fb/6-beat.lua#L260-L261">6-beat.lua:260</a></span>
   </figcaption>
   <pre
     tabindex="0"
@@ -1170,11 +1145,11 @@ src="https://codepen.io/assets/embed/ei.js"
     </span>
   </figcaption>
   <div class="stage" style="aspect-ratio: 1680 / 920">
-<video data-clip width="100%" controls playsinline preload="none" class="labs-variant-default" data-poster="http://localhost:4200/images/gibson/step-6.9b047268d185726d244761700535860b9e86a897dcdd61c4e5f9624ad6f59198ee472372587a02afec067d76a8169365b69d96902bbab8a3d542aa47107a4ae6.jpg" style="aspect-ratio: 1680 / 920" aria-label="The finished Mini Gibson, with sound">
-  <source src="http://localhost:4200/videos/gibson/beat.7cec1899ff9163a9c0a125e6023fedd4a2d52bdf05bf36be815d0a43bc3a0d18cbfc7416b6f1cf6156e91b8b12ccc10d1e57155ce967eafb3be52a87eea12817.mp4" type="video/mp4">
+<video data-clip width="100%" controls playsinline preload="none" class="labs-variant-default" data-poster="https://konstantin-denerz.com/images/gibson/step-6.9b047268d185726d244761700535860b9e86a897dcdd61c4e5f9624ad6f59198ee472372587a02afec067d76a8169365b69d96902bbab8a3d542aa47107a4ae6.jpg" style="aspect-ratio: 1680 / 920" aria-label="The finished Mini Gibson, with sound">
+  <source src="https://konstantin-denerz.com/videos/gibson/beat.7cec1899ff9163a9c0a125e6023fedd4a2d52bdf05bf36be815d0a43bc3a0d18cbfc7416b6f1cf6156e91b8b12ccc10d1e57155ce967eafb3be52a87eea12817.mp4" type="video/mp4">
 </video>
-<video data-clip width="100%" controls playsinline preload="none" class="labs-variant-synthwave" data-poster="http://localhost:4200/images/gibson/step-6-synthwave.4860904528c682b9921cd275c451fe4f5c205e5afa8c06a054af98e94e38916e498ba3574755795a82e140145f37a43676caea3bb6577b0547a7e859867b7f50.jpg" style="aspect-ratio: 1680 / 920" aria-label="The finished Mini Gibson, with sound">
-  <source src="http://localhost:4200/videos/gibson/beat-synthwave.2d803b486f864104a88666b4221f331eebc101fb00b63a5c1b2d924f1f78c6cf4ea47a74389c00472d687974b9489d5425a6d6ce49c8a76a47ac8c17de3a4bb9.mp4" type="video/mp4">
+<video data-clip width="100%" controls playsinline preload="none" class="labs-variant-synthwave" data-poster="https://konstantin-denerz.com/images/gibson/step-6-synthwave.4860904528c682b9921cd275c451fe4f5c205e5afa8c06a054af98e94e38916e498ba3574755795a82e140145f37a43676caea3bb6577b0547a7e859867b7f50.jpg" style="aspect-ratio: 1680 / 920" aria-label="The finished Mini Gibson, with sound">
+  <source src="https://konstantin-denerz.com/videos/gibson/beat-synthwave.2d803b486f864104a88666b4221f331eebc101fb00b63a5c1b2d924f1f78c6cf4ea47a74389c00472d687974b9489d5425a6d6ce49c8a76a47ac8c17de3a4bb9.mp4" type="video/mp4">
 </video>
 
   </div>
@@ -1188,8 +1163,8 @@ src="https://codepen.io/assets/embed/ei.js"
 <script type="module" src="/js/gibson-loader.min.750b8ccd05f3bc188749f5427c4f3bab7c5f6c25da7a9db98ebec3d7beac731d.js"></script>
 
 
-<p>That&rsquo;s the complete plugin (<a href="https://github.com/konstantindenerz/article-cliamp-visualizer/blob/e12e02a/6-beat.lua">6-beat.lua</a>). On my Mac (M4 Max) a frame with 140 × 40 cells takes about 6 ms in gopher-lua. If a frame takes longer than 50 ms, cliamp shows the previous one again.</p>
-<p>If the flashes don&rsquo;t match the kicks, check <code>cliamp --version</code>. Up to v2.4.1 cliamp hands the audio to a plugin in blocks, on my Mac 125 to 250 ms before I hear it. The analysis never sees some of the kicks, and the others flash early. This is <a href="https://github.com/bjarneo/cliamp/pull/738">fixed on main</a>, see the build in step 1. There cliamp passes the sound that plays, and a flash follows its kick after about 40 ms. Hack the Gibson closes this gap by predicting the beat.</p>
+<p>That&rsquo;s the complete plugin (<a href="https://github.com/konstantindenerz/article-cliamp-visualizer/blob/4f556fb/6-beat.lua">6-beat.lua</a>). On my Mac (M4 Max) a frame with 140 × 40 cells takes about 6 ms in gopher-lua. If a frame takes longer than 50 ms, cliamp shows the previous one again.</p>
+<p>If the flashes don&rsquo;t match the kicks, check <code>cliamp --version</code>. Up to v2.4.1 cliamp handed the audio to a plugin in blocks, on my Mac 125 to 250 ms before I heard it. The analysis never saw some of the kicks, and the others flashed early. I <a href="https://github.com/bjarneo/cliamp/pull/738">fixed this</a> in cliamp, and v2.5.0 has it. Since then cliamp passes the sound that plays, and a flash follows its kick after about 40 ms. Hack the Gibson closes this gap by predicting the beat.</p>
 <h2 id="what-the-real-one-does">What the Real One Does</h2>
 <p>Hack the Gibson has 1,728 lines, including the themes and options. If you want to read the code, I would start here:</p>
 <ul>
@@ -1199,7 +1174,7 @@ src="https://codepen.io/assets/embed/ei.js"
 <li><a href="https://github.com/konstantindenerz/cliamp-plugin-hack-the-gibson/blob/c049ac1/hack-the-gibson.lua#L493"><code>camera</code></a> turns at crossings and banks into the curve, so here you will find the rotations I left out. The route is calculated with a hash as well.</li>
 <li><a href="https://github.com/konstantindenerz/cliamp-plugin-hack-the-gibson/blob/c049ac1/hack-the-gibson.lua#L1244"><code>fill</code></a> stores only where the glass begins and ends in a row, and <code>encode</code> adds it up later. A wide pane doesn&rsquo;t cost more than a narrow one.</li>
 <li>The simulation runs in <a href="https://github.com/konstantindenerz/cliamp-plugin-hack-the-gibson/blob/c049ac1/hack-the-gibson.lua#L20-L21">fixed steps of 25 ms</a>, no matter how often cliamp calls <code>render</code>. Most of its durations are in seconds, the small version counts frames.</li>
-<li>If two frames in a row are too slow, the plugin draws <a href="https://github.com/konstantindenerz/cliamp-plugin-hack-the-gibson/blob/c049ac1/hack-the-gibson.lua#L1624">less of the distance</a>.</li>
+<li>If two frames in a row are too slow, the plugin draws <a href="https://github.com/konstantindenerz/cliamp-plugin-hack-the-gibson/blob/c049ac1/hack-the-gibson.lua#L1620-L1624">less of the distance</a>.</li>
 <li>The <a href="https://github.com/konstantindenerz/cliamp-plugin-hack-the-gibson/tree/c049ac1/test">tests</a> run the plugin in gopher-lua with a fake of the cliamp API.</li>
 </ul>
 <h2 id="your-turn">Your Turn</h2>

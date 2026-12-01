@@ -2,8 +2,29 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
+    <loc>https://konstantin-denerz.com/build-the-gibson-in-your-terminal/</loc>
+    <lastmod>2026-12-01T20:00:00+01:00</lastmod>
+  </url><url>
+    <loc>https://konstantin-denerz.com/tags/cliamp/</loc>
+    <lastmod>2026-12-01T20:00:00+01:00</lastmod>
+  </url><url>
+    <loc>https://konstantin-denerz.com/tags/creative-coding/</loc>
+    <lastmod>2026-12-01T20:00:00+01:00</lastmod>
+  </url><url>
     <loc>https://konstantin-denerz.com/</loc>
-    <lastmod>2026-04-24T00:00:00+01:00</lastmod>
+    <lastmod>2026-12-01T20:00:00+01:00</lastmod>
+  </url><url>
+    <loc>https://konstantin-denerz.com/tags/lua/</loc>
+    <lastmod>2026-12-01T20:00:00+01:00</lastmod>
+  </url><url>
+    <loc>https://konstantin-denerz.com/post/</loc>
+    <lastmod>2026-12-01T20:00:00+01:00</lastmod>
+  </url><url>
+    <loc>https://konstantin-denerz.com/tags/</loc>
+    <lastmod>2026-12-01T20:00:00+01:00</lastmod>
+  </url><url>
+    <loc>https://konstantin-denerz.com/tags/terminal/</loc>
+    <lastmod>2026-12-01T20:00:00+01:00</lastmod>
   </url><url>
     <loc>https://konstantin-denerz.com/projects/</loc>
     <lastmod>2026-04-24T00:00:00+01:00</lastmod>
@@ -18,12 +39,6 @@
     <lastmod>2026-03-26T12:00:00+01:00</lastmod>
   </url><url>
     <loc>https://konstantin-denerz.com/tags/developer-experience/</loc>
-    <lastmod>2026-03-26T12:00:00+01:00</lastmod>
-  </url><url>
-    <loc>https://konstantin-denerz.com/post/</loc>
-    <lastmod>2026-03-26T12:00:00+01:00</lastmod>
-  </url><url>
-    <loc>https://konstantin-denerz.com/tags/</loc>
     <lastmod>2026-03-26T12:00:00+01:00</lastmod>
   </url><url>
     <loc>https://konstantin-denerz.com/tags/tmux/</loc>
@@ -75,13 +90,13 @@
     <lastmod>2023-03-12T20:19:37+01:00</lastmod>
   </url><url>
     <loc>https://konstantin-denerz.com/privacy-policy/</loc>
-    <lastmod>2022-02-23T07:53:43+01:00</lastmod>
+    <lastmod>2026-12-01T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://konstantin-denerz.com/about/</loc>
     <lastmod>2021-11-09T07:53:43+01:00</lastmod>
   </url><url>
     <loc>https://konstantin-denerz.com/legal-disclosure/</loc>
-    <lastmod>2021-11-09T07:53:43+01:00</lastmod>
+    <lastmod>2026-12-01T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://konstantin-denerz.com/categories/</loc>
   </url>

@@ -10,9 +10,16 @@
 		
 		
 		
-			<lastBuildDate>Thu, 26 Mar 2026 12:00:00 +0100</lastBuildDate>
+			<lastBuildDate>Tue, 01 Dec 2026 20:00:00 +0100</lastBuildDate>
 		
 			<atom:link href="https://konstantin-denerz.com/post/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Build the Gibson in Your Terminal</title>
+				<link>https://konstantin-denerz.com/build-the-gibson-in-your-terminal/</link>
+				<pubDate>Tue, 01 Dec 2026 20:00:00 +0100</pubDate>
+				<guid>https://konstantin-denerz.com/build-the-gibson-in-your-terminal/</guid>
+				<description>&lt;p&gt;&lt;a href=&#34;https://en.wikipedia.org/wiki/Hackers_%28film%29&#34;&gt;Hackers&lt;/a&gt; (1995) is one of my favorite films, and its Gibson, the supercomputer that looks like a city of glass towers, still fascinates me. In 2024 I built it as a &lt;a href=&#34;https://codepen.io/konstantindenerz/pen/poYmNxw&#34;&gt;CSS demo&lt;/a&gt;.&lt;/p&gt;&#xA;&lt;p&gt;Recently I started to write visualizers for &lt;a href=&#34;https://github.com/bjarneo/cliamp&#34;&gt;cliamp&lt;/a&gt;, a music player for the terminal in the spirit of Winamp. The first one was &lt;a href=&#34;https://github.com/konstantindenerz/cliamp-plugin-wormhole&#34;&gt;Wormhole&lt;/a&gt;, a wireframe tunnel. I was happy with the result and wanted to build something harder. That&amp;rsquo;s when my CSS demo came to mind, and the Gibson became my second plugin.&lt;/p&gt;</description>
+			</item>
 			<item>
 				<title>cc-notifynub: A Pixel-Art Companion for Claude Code in tmux</title>
 				<link>https://konstantin-denerz.com/cc-notifynub-a-pixel-art-companion-for-claude-code-in-tmux/</link>
